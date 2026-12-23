@@ -1,0 +1,13 @@
+1 large buffer                      tt, 1.80 V, 27 C     n=96 delay   123.7 ps  sigma 1.12 ps  switch 0.15 ps  load 0.427 ps/fF
+1 large buffer                      ss, 1.62 V, 100 C    n=144 delay   213.9 ps  sigma 2.53 ps  switch 0.29 ps  load 0.427 ps/fF
+1 large buffer                      ff, 1.98 V, -40 C    n=48 delay    83.4 ps  sigma 0.62 ps  switch 0.10 ps  load 0.427 ps/fF
+3-stage buffer chain                tt, 1.80 V, 27 C     n=96 delay   285.9 ps  sigma 2.46 ps  switch 0.15 ps  load 0.428 ps/fF
+3-stage buffer chain                ss, 1.62 V, 100 C    n=144 delay   515.6 ps  sigma 6.05 ps  switch 0.28 ps  load 0.428 ps/fF
+3-stage buffer chain                ff, 1.98 V, -40 C    n=48 delay   186.9 ps  sigma 1.28 ps  switch 0.10 ps  load 0.428 ps/fF
+flip-flop + 2 buffers               tt, 1.80 V, 27 C     n=96 delay   414.3 ps  sigma 4.26 ps  switch 0.15 ps  load 0.428 ps/fF
+flip-flop + 2 buffers               ss, 1.62 V, 100 C    n=144 delay   794.6 ps  sigma 11.51 ps  switch 0.28 ps  load 0.428 ps/fF
+flip-flop + 2 buffers               ff, 1.98 V, -40 C    n=48 delay   259.4 ps  sigma 2.04 ps  switch 0.10 ps  load 0.428 ps/fF
+small flip-flop + 3 small buffers   tt, 1.80 V, 27 C     n=96 delay   672.7 ps  sigma 8.96 ps  switch 1.15 ps  load 3.287 ps/fF
+small flip-flop + 3 small buffers   ss, 1.62 V, 100 C    n=144 delay  1206.7 ps  sigma 19.95 ps  switch 2.08 ps  load 3.287 ps/fF
+small flip-flop + 3 small buffers   ff, 1.98 V, -40 C    n=48 delay   444.7 ps  sigma 4.61 ps  switch 0.75 ps  load 3.287 ps/fF
+[sky130_skew] 183.5 s

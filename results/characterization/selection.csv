@@ -1,0 +1,4 @@
+role,architecture,ints,frac,deterministic_min_sfdr,mc_p1_sfdr,adder_bits_proxy
+minimum complexity meeting 60 dBc,csd9a,15 -6 2 -1,4,64.925389,64.920712,1984
+minimum complexity with 3 dB margin,csd9a,15 -6 2 -1,4,64.925389,64.920712,1984
+highest 1st-percentile SFDR,minimax-11,965 -402 194 -88 35,10,72.601768,72.170421,3264

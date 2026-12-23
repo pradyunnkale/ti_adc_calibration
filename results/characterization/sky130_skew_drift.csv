@@ -1,0 +1,7 @@
+path,condition,adcs,skew_rms_ps,drift_rms_ps,median_drift_only_sfdr,worst_drift_only_sfdr
+1 large buffer,"85 C, 1.80 V",12,1.1267768,0.07432044,88.997715,81.610193
+1 large buffer,"27 C, 1.71 V",12,1.1267768,0.18107942,81.697371,74.018643
+3-stage buffer chain,"85 C, 1.80 V",12,2.2438621,0.10878671,85.336712,80.220106
+3-stage buffer chain,"27 C, 1.71 V",12,2.2438621,0.36303505,73.607758,69.393848
+flip-flop + 2 buffers,"85 C, 1.80 V",12,3.9394702,0.44336293,72.058102,66.638433
+flip-flop + 2 buffers,"27 C, 1.71 V",12,3.9394702,0.8128132,68.515693,60.426

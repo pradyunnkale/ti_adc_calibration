@@ -1,0 +1,15 @@
+node,signed,total_bits,integer_bits,fraction_bits,min_int,max_int,min_value,max_value,note
+y (ADC input),True,10,10,0,-512,511,-512,511,
+C_i gain register,True,16,2,14,14336,18431,0.875,1.124939,store C_i - 1 to drop the redundant leading bits
+D_i offset register,True,10,5,5,-512,511,-16,15.96875,
+K_i skew register,True,12,-4,16,-2048,2047,-0.03125,0.031234741,negative integer_bits: leading bits are implied sign copies
+C_i*y product,True,25,11,14,-9436672,9418241,-575.96875,574.84381,
+C_i*y + D_i,True,25,11,14,-9698816,9679873,-591.96875,590.81256,
+yc corrected sample,True,14,11,3,-4736,4727,-592,590.875,rounded
+d_k difference,True,15,12,3,-9463,9463,-1182.875,1182.875,
+c_k*d_k largest product,True,19,12,7,-141945,141945,-1108.9453,1108.9453,
+FIR accumulator,True,19,12,7,-236575,236575,-1848.2422,1848.2422,L1 bound; the generic rule would add 2 guard bits to the largest product
+slope,True,12,12,0,-1848,1848,-1848,1848,rounded
+K_i*slope product,True,23,7,16,-3784704,3784704,-57.75,57.75,
+yc - correction,True,27,11,16,-42582016,42508288,-649.75,648.625,
+output before saturation,True,13,11,2,-2599,2595,-649.75,648.75,rounded; saturates to 12 bits

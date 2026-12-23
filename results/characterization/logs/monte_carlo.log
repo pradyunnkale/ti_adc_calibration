@@ -1,0 +1,40 @@
+raw               worst-tone SFDR p1 35.30 p5 37.00 med 40.82  pass 0/1000 CI [0.0000, 0.0037]  >=63 0.000
+offset            worst-tone SFDR p1 35.30 p5 37.00 med 41.02  pass 0/1000 CI [0.0000, 0.0037]  >=63 0.000
+gain_offset       worst-tone SFDR p1 37.77 p5 39.90 med 45.59  pass 6/1000 CI [0.0022, 0.0130]  >=63 0.001
+ideal_derivative  worst-tone SFDR p1 74.70 p5 75.43 med 76.53  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+taylor-5          worst-tone SFDR p1 43.29 p5 45.51 med 51.11  pass 56/1000 CI [0.0426, 0.0721]  >=63 0.021
+ls-5              worst-tone SFDR p1 50.48 p5 52.70 med 58.18  pass 354/1000 CI [0.3243, 0.3845]  >=63 0.156
+minimax-5         worst-tone SFDR p1 55.47 p5 57.47 med 62.89  pass 790/1000 CI [0.7634, 0.8149]  >=63 0.495
+taylor-7          worst-tone SFDR p1 45.48 p5 47.69 med 53.26  pass 94/1000 CI [0.0766, 0.1138]  >=63 0.042
+cls-7             worst-tone SFDR p1 56.05 p5 58.11 med 63.60  pass 841/1000 CI [0.8168, 0.8631]  >=63 0.565
+minimax-7         worst-tone SFDR p1 63.45 p5 65.14 med 70.18  pass 1000/1000 CI [0.9963, 1.0000]  >=63 0.994
+cminimax-7        worst-tone SFDR p1 61.56 p5 63.24 med 68.49  pass 998/1000 CI [0.9928, 0.9998]  >=63 0.955
+minimax-9         worst-tone SFDR p1 69.36 p5 71.03 med 75.34  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+minimax-11        worst-tone SFDR p1 72.17 p5 73.75 med 76.39  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+csd5              worst-tone SFDR p1 54.08 p5 56.13 med 61.76  pass 684/1000 CI [0.6542, 0.7127]  >=63 0.399
+csd7a             worst-tone SFDR p1 59.95 p5 61.82 med 67.20  pass 989/1000 CI [0.9804, 0.9945]  >=63 0.901
+csd7b             worst-tone SFDR p1 62.43 p5 64.04 med 69.29  pass 999/1000 CI [0.9944, 1.0000]  >=63 0.978
+csd9a             worst-tone SFDR p1 64.92 p5 66.69 med 71.69  pass 1000/1000 CI [0.9963, 1.0000]  >=63 0.999
+csd9b             worst-tone SFDR p1 66.53 p5 68.45 med 73.34  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+csd9c             worst-tone SFDR p1 68.26 p5 70.06 med 74.75  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+csd11             worst-tone SFDR p1 71.76 p5 73.38 med 76.34  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+fixed_10b_out     worst-tone SFDR p1 65.25 p5 66.72 med 70.15  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+fixed_12b_out     worst-tone SFDR p1 66.19 p5 68.37 med 73.25  pass 1000/1000 CI [0.9963, 1.0000]  >=63 1.000
+analytic ideal_derivative  fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 77.65
+analytic taylor-5          fail 47654/50000  [9.51e-01, 9.55e-01]  <63: 0.9818  p1 43.67
+analytic ls-5              fail 32334/50000  [6.42e-01, 6.51e-01]  <63: 0.8403  p1 50.74
+analytic minimax-5         fail 9000/50000  [1.77e-01, 1.83e-01]  <63: 0.4686  p1 55.78
+analytic taylor-7          fail 45400/50000  [9.05e-01, 9.11e-01]  <63: 0.9633  p1 45.83
+analytic cls-7             fail 7535/50000  [1.48e-01, 1.54e-01]  <63: 0.4232  p1 56.10
+analytic minimax-7         fail 3/50000  [1.24e-05, 1.75e-04]  <63: 0.0056  p1 63.56
+analytic cminimax-7        fail 67/50000  [1.04e-03, 1.70e-03]  <63: 0.0315  p1 61.64
+analytic minimax-9         fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 69.97
+analytic minimax-11        fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 72.93
+analytic csd5              fail 14644/50000  [2.89e-01, 2.97e-01]  <63: 0.5842  p1 54.48
+analytic csd7a             fail 505/50000  [9.24e-03, 1.10e-02]  <63: 0.0969  p1 59.99
+analytic csd7b             fail 13/50000  [1.38e-04, 4.45e-04]  <63: 0.0146  p1 62.56
+analytic csd9a             fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0011  p1 64.77
+analytic csd9b             fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 67.22
+analytic csd9c             fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 68.64
+analytic csd11             fail 0/50000  [0.00e+00, 7.38e-05]  <63: 0.0000  p1 72.27
+[monte_carlo] 36.8 s

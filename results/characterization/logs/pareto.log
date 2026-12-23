@@ -1,0 +1,20 @@
+csd5        [15 -6                 ]/2^4  digits  4 adders  32 delay  84b FIR   348 (mult   796) total  1712  det 54.46 p1 54.08 pass 0.684 an-fail 2.9e-01 *
+csd7a       [31 -10 4              ]/2^5  digits  5 adders  40 delay  98b FIR   500 (mult  1420) total  1864  det 59.83 p1 59.95 pass 0.989 an-fail 1.0e-02 *
+ls-5        [898 -288              ]/2^10 digits  5 adders  36 delay  84b FIR   520 (mult  1540) total  1884  det 51.46 p1 50.48 pass 0.354 an-fail 6.5e-01 
+csd9a       [15 -6 2 -1            ]/2^4  digits  6 adders  48 delay 112b FIR   620 (mult  1668) total  1984  det 64.93 p1 64.92 pass 1.000 an-fail 0.0e+00 *
+csd7b       [30 -11 5              ]/2^5  digits  7 adders  48 delay  98b FIR   660 (mult  1420) total  2024  det 61.74 p1 62.43 pass 0.999 an-fail 2.6e-04 
+csd9b       [15 -6 3 -1            ]/2^4  digits  7 adders  52 delay 112b FIR   696 (mult  1668) total  2060  det 66.32 p1 66.53 pass 1.000 an-fail 0.0e+00 *
+csd9c       [120 -48 20 -9         ]/2^7  digits  8 adders  56 delay 112b FIR   856 (mult  2424) total  2220  det 68.29 p1 68.26 pass 1.000 an-fail 0.0e+00 *
+taylor-7    [768 -154 17           ]/2^10 digits  8 adders  52 delay  98b FIR   880 (mult  2360) total  2244  det 46.40 p1 45.48 pass 0.094 an-fail 9.1e-01 
+taylor-5    [683 -85               ]/2^10 digits 10 adders  56 delay  84b FIR   984 (mult  1536) total  2300  det 44.20 p1 43.29 pass 0.056 an-fail 9.5e-01 
+minimax-5   [925 -397              ]/2^10 digits 10 adders  56 delay  84b FIR  1020 (mult  1540) total  2384  det 55.84 p1 55.47 pass 0.790 an-fail 1.8e-01 
+csd11       [60 -25 12 -5 2        ]/2^6  digits 10 adders  68 delay 182b FIR  1056 (mult  2736) total  2420  det 72.64 p1 71.76 pass 1.000 an-fail 0.0e+00 *
+minimax-7   [942 -362 168          ]/2^10 digits 12 adders  68 delay  98b FIR  1280 (mult  2360) total  2644  det 62.90 p1 63.45 pass 1.000 an-fail 6.0e-05 
+cminimax-7  [923 -391 123          ]/2^10 digits 12 adders  68 delay  98b FIR  1280 (mult  2360) total  2644  det 61.10 p1 61.56 pass 0.998 an-fail 1.3e-03 
+cls-7       [917 -342 93           ]/2^10 digits 14 adders  76 delay  98b FIR  1480 (mult  2360) total  2844  det 57.19 p1 56.05 pass 0.841 an-fail 1.5e-01 
+minimax-9   [955 -385 173 -76      ]/2^10 digits 15 adders  84 delay 112b FIR  1640 (mult  3180) total  3004  det 69.34 p1 69.36 pass 1.000 an-fail 0.0e+00 
+minimax-11  [965 -402 194 -88 35   ]/2^10 digits 17 adders  96 delay 182b FIR  1900 (mult  4000) total  3264  det 72.60 p1 72.17 pass 1.000 an-fail 0.0e+00 *
+{'role': 'minimum complexity meeting 60 dBc', 'architecture': 'csd9a', 'ints': '15 -6 2 -1', 'frac': 4, 'deterministic_min_sfdr': 64.925389, 'mc_p1_sfdr': 64.920712, 'adder_bits_proxy': 1984}
+{'role': 'minimum complexity with 3 dB margin', 'architecture': 'csd9a', 'ints': '15 -6 2 -1', 'frac': 4, 'deterministic_min_sfdr': 64.925389, 'mc_p1_sfdr': 64.920712, 'adder_bits_proxy': 1984}
+{'role': 'highest 1st-percentile SFDR', 'architecture': 'minimax-11', 'ints': '965 -402 194 -88 35', 'frac': 10, 'deterministic_min_sfdr': 72.601768, 'mc_p1_sfdr': 72.170421, 'adder_bits_proxy': 3264}
+[pareto] 0.3 s

@@ -1,0 +1,107 @@
+# Central configuration for every characterization experiment.
+# The mismatch distributions are ASSUMPTIONS, not measured SKY130 process data.
+
+[adc]
+aggregate_fs_hz = 400e6
+num_channels = 4
+bits = 10
+
+[spec]
+band_hz = 150e6
+sfdr_dbc = 60.0
+preferred_margin_db = 3.0      # preference only, not part of the specification
+
+[calibration]
+dc_amplitude_lsb = 400.0
+timing_freq_hz = 156.25e6
+timing_amplitude_lsb = 400.0
+samples_per_channel = 1024
+remove_common_skew = false     # false = original model behaviour
+
+[test]
+fft_length = 4096
+amplitude_lsb = 400.0
+
+[mismatch_sigma]
+gain = 0.01
+offset_lsb = 2.0
+skew_s = 10e-12
+noise_lsb = 0.5
+
+[seeds]
+master = 20260101
+
+[fir]
+taps = [3, 5, 7, 9, 11, 13, 15]
+design_points = 4096
+verify_points = 50021          # independent of (and not nested in) the design grid
+
+[frequency_sweep]
+bin_step = 2                   # 2 = every odd FFT bin
+
+[monte_carlo]
+trials = 1000
+# Representative in-band tones, snapped to the nearest odd bin.
+freqs_hz = [1e6, 10e6, 20e6, 31.25e6, 45e6, 60e6, 75e6, 90e6, 99e6, 105e6, 115e6, 125e6, 132e6, 140e6, 146e6, 149.8e6]
+analytic_trials = 50000
+analytic_freqs = 96
+
+[sensitivity]
+trials = 200
+freqs_hz = [10e6, 45e6, 75e6, 105e6, 125e6, 140e6, 149.8e6]
+
+[precision]
+random_instances = 8
+bin_step = 32
+max_degradation_db = 0.5
+
+# Hand-off points of the staged exploration. fir_comparison / frequency_sweep
+# justify the shortlist, coefficient_optimization the integer candidates,
+# precision_sweep the word lengths. Integers are c_k * 2^frac.
+[shortlist]
+float = ["taylor-5", "ls-5", "minimax-5", "taylor-7", "cls-7", "minimax-7", "cminimax-7", "minimax-9", "minimax-11"]
+
+[candidates.csd5]
+ints = [15, -6]
+frac = 4
+[candidates.csd7a]
+ints = [31, -10, 4]
+frac = 5
+[candidates.csd7b]
+ints = [30, -11, 5]
+frac = 5
+[candidates.csd9a]
+ints = [15, -6, 2, -1]
+frac = 4
+[candidates.csd9b]
+ints = [15, -6, 3, -1]
+frac = 4
+[candidates.csd9c]
+ints = [120, -48, 20, -9]
+frac = 7
+[candidates.csd11]
+ints = [60, -25, 12, -5, 2]
+frac = 6
+
+[recommended]
+candidate = "csd9b"
+gain_frac = 14
+offset_frac = 5
+skew_frac = 16
+data_frac = 3
+slope_frac = 0
+out_frac = 2                   # 12-bit output; 0 gives the 10-bit option
+
+[quick.frequency_sweep]
+bin_step = 32
+[quick.monte_carlo]
+trials = 40
+analytic_trials = 2000
+analytic_freqs = 24
+[quick.sensitivity]
+trials = 20
+[quick.precision]
+random_instances = 2
+bin_step = 128
+[quick.fir]
+design_points = 512

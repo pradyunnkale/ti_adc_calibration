@@ -1,0 +1,123 @@
+smallest independent widths (<= 0.5 dB SFDR, <= 0.1 dB SNDR): {'gain_frac': 14, 'offset_frac': 4, 'skew_frac': 15, 'data_frac': 2, 'slope_frac': 0}
+gain_frac                 4                                          22b  min SFDR 38.89 (float 66.00)  max deg +35.15  SNDR deg +16.186  err rms 2.7311 mean +0.0033
+gain_frac                 5                                          22b  min SFDR 39.88 (float 66.00)  max deg +35.15  SNDR deg +14.453  err rms 2.5069 mean +0.0041
+gain_frac                 6                                          22b  min SFDR 48.04 (float 66.00)  max deg +25.54  SNDR deg +9.002  err rms 1.2813 mean -0.0001
+gain_frac                 7                                          22b  min SFDR 51.22 (float 66.00)  max deg +19.84  SNDR deg +5.870  err rms 0.7666 mean -0.0001
+gain_frac                 8                                          22b  min SFDR 57.74 (float 66.00)  max deg +18.61  SNDR deg +1.574  err rms 0.3296 mean -0.0001
+gain_frac                 9                                          22b  min SFDR 64.83 (float 66.00)  max deg +7.59  SNDR deg +0.284  err rms 0.1526 mean -0.0002
+gain_frac                 10                                         22b  min SFDR 65.87 (float 66.00)  max deg +6.84  SNDR deg +0.144  err rms 0.0831 mean -0.0000
+gain_frac                 11                                         22b  min SFDR 66.00 (float 66.00)  max deg +1.65  SNDR deg +0.033  err rms 0.0385 mean +0.0000
+gain_frac                 12                                         22b  min SFDR 65.86 (float 66.00)  max deg +0.85  SNDR deg +0.013  err rms 0.0188 mean -0.0000
+gain_frac                 13                                         22b  min SFDR 66.02 (float 66.00)  max deg +0.57  SNDR deg +0.004  err rms 0.0094 mean +0.0000
+gain_frac                 14                                         22b  min SFDR 66.01 (float 66.00)  max deg +0.42  SNDR deg +0.003  err rms 0.0052 mean +0.0000
+gain_frac                 15                                         22b  min SFDR 65.99 (float 66.00)  max deg +0.05  SNDR deg +0.000  err rms 0.0023 mean +0.0000
+gain_frac                 16                                         22b  min SFDR 65.99 (float 66.00)  max deg +0.12  SNDR deg +0.000  err rms 0.0013 mean +0.0000
+gain_frac                 17                                         22b  min SFDR 66.00 (float 66.00)  max deg +0.05  SNDR deg +0.000  err rms 0.0006 mean +0.0000
+gain_frac                 18                                         22b  min SFDR 66.00 (float 66.00)  max deg +0.01  SNDR deg +0.000  err rms 0.0004 mean +0.0000
+offset_frac               0                                          22b  min SFDR 59.76 (float 66.00)  max deg +15.33  SNDR deg +0.847  err rms 0.2197 mean +0.0406
+offset_frac               1                                          22b  min SFDR 63.46 (float 66.00)  max deg +10.49  SNDR deg +0.405  err rms 0.1533 mean -0.0010
+offset_frac               2                                          22b  min SFDR 66.00 (float 66.00)  max deg +5.48  SNDR deg +0.068  err rms 0.0657 mean +0.0129
+offset_frac               3                                          22b  min SFDR 66.00 (float 66.00)  max deg +2.10  SNDR deg +0.032  err rms 0.0376 mean -0.0080
+offset_frac               4                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.008  err rms 0.0182 mean -0.0027
+offset_frac               5                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.003  err rms 0.0082 mean +0.0016
+offset_frac               6                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.001  err rms 0.0043 mean -0.0010
+offset_frac               7                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.001  err rms 0.0022 mean +0.0001
+offset_frac               8                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0012 mean +0.0001
+offset_frac               9                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0006 mean +0.0001
+offset_frac               10                                         22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0003 mean +0.0000
+offset_frac               11                                         22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0002 mean -0.0000
+offset_frac               12                                         22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean -0.0000
+skew_frac                 6                                          22b  min SFDR 38.34 (float 66.00)  max deg +32.25  SNDR deg +11.503  err rms 1.5497 mean +0.0000
+skew_frac                 7                                          22b  min SFDR 47.53 (float 66.00)  max deg +27.11  SNDR deg +6.451  err rms 0.8980 mean -0.0000
+skew_frac                 8                                          22b  min SFDR 52.47 (float 66.00)  max deg +21.81  SNDR deg +2.906  err rms 0.4434 mean +0.0000
+skew_frac                 9                                          22b  min SFDR 56.75 (float 66.00)  max deg +18.59  SNDR deg +0.938  err rms 0.2356 mean -0.0000
+skew_frac                 10                                         22b  min SFDR 63.77 (float 66.00)  max deg +12.58  SNDR deg +0.253  err rms 0.0991 mean +0.0000
+skew_frac                 11                                         22b  min SFDR 65.73 (float 66.00)  max deg +8.22  SNDR deg +0.055  err rms 0.0497 mean +0.0000
+skew_frac                 12                                         22b  min SFDR 66.63 (float 66.00)  max deg +4.09  SNDR deg +0.016  err rms 0.0273 mean +0.0000
+skew_frac                 13                                         22b  min SFDR 66.64 (float 66.00)  max deg +1.76  SNDR deg +0.008  err rms 0.0143 mean +0.0000
+skew_frac                 14                                         22b  min SFDR 65.45 (float 66.00)  max deg +0.77  SNDR deg +0.002  err rms 0.0066 mean +0.0000
+skew_frac                 15                                         22b  min SFDR 66.33 (float 66.00)  max deg +0.41  SNDR deg +0.001  err rms 0.0036 mean +0.0000
+skew_frac                 16                                         22b  min SFDR 66.02 (float 66.00)  max deg +0.35  SNDR deg +0.001  err rms 0.0014 mean +0.0000
+skew_frac                 17                                         22b  min SFDR 66.10 (float 66.00)  max deg +0.06  SNDR deg +0.000  err rms 0.0010 mean +0.0000
+skew_frac                 18                                         22b  min SFDR 65.99 (float 66.00)  max deg +0.05  SNDR deg +0.000  err rms 0.0004 mean +0.0000
+skew_frac                 19                                         22b  min SFDR 65.99 (float 66.00)  max deg +0.02  SNDR deg +0.000  err rms 0.0002 mean +0.0000
+skew_frac                 20                                         22b  min SFDR 65.99 (float 66.00)  max deg +0.01  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+data_frac                 0                                          22b  min SFDR 65.51 (float 66.00)  max deg +4.74  SNDR deg +1.014  err rms 0.2879 mean +0.0007
+data_frac                 1                                          22b  min SFDR 65.87 (float 66.00)  max deg +1.21  SNDR deg +0.287  err rms 0.1430 mean +0.0006
+data_frac                 2                                          22b  min SFDR 65.98 (float 66.00)  max deg +0.29  SNDR deg +0.078  err rms 0.0721 mean -0.0005
+data_frac                 3                                          22b  min SFDR 65.98 (float 66.00)  max deg +0.20  SNDR deg +0.024  err rms 0.0359 mean -0.0003
+data_frac                 4                                          22b  min SFDR 65.99 (float 66.00)  max deg +0.06  SNDR deg +0.007  err rms 0.0181 mean +0.0001
+data_frac                 5                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.04  SNDR deg +0.003  err rms 0.0091 mean +0.0001
+data_frac                 6                                          22b  min SFDR 65.99 (float 66.00)  max deg +0.02  SNDR deg +0.001  err rms 0.0045 mean -0.0000
+data_frac                 7                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.001  err rms 0.0023 mean +0.0000
+data_frac                 8                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.01  SNDR deg +0.000  err rms 0.0011 mean -0.0000
+slope_frac                0                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0012 mean +0.0000
+slope_frac                1                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0006 mean +0.0000
+slope_frac                2                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0003 mean +0.0000
+slope_frac                3                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0002 mean +0.0000
+slope_frac                4                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+slope_frac                5                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+slope_frac                6                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+slope_frac                7                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+slope_frac                8                                          22b  min SFDR 66.00 (float 66.00)  max deg +0.00  SNDR deg +0.000  err rms 0.0001 mean +0.0000
+joint_independent_minima  10-bit out                                 10b  min SFDR 66.47 (float 66.00)  max deg +6.69  SNDR deg +1.065  err rms 0.2979 mean -0.0030
+joint_independent_minima  14-bit out                                 14b  min SFDR 66.33 (float 66.00)  max deg +0.65  SNDR deg +0.086  err rms 0.0768 mean -0.0025
+output_width              0                                          10b  min SFDR 65.88 (float 66.00)  max deg +6.25  SNDR deg +0.996  err rms 0.2904 mean +0.0010
+output_width              1                                          11b  min SFDR 65.89 (float 66.00)  max deg +1.84  SNDR deg +0.283  err rms 0.1490 mean +0.0011
+output_width              2                                          12b  min SFDR 65.97 (float 66.00)  max deg +0.56  SNDR deg +0.092  err rms 0.0817 mean +0.0022
+output_width              3                                          13b  min SFDR 66.16 (float 66.00)  max deg +1.12  SNDR deg +0.042  err rms 0.0515 mean +0.0016
+output_width              4                                          14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+output_width              5                                          15b  min SFDR 66.04 (float 66.00)  max deg +0.43  SNDR deg +0.025  err rms 0.0383 mean +0.0016
+output_width              6                                          16b  min SFDR 66.04 (float 66.00)  max deg +0.36  SNDR deg +0.025  err rms 0.0375 mean +0.0016
+rounding_policy           truncate, 10-bit out                       10b  min SFDR 65.94 (float 66.00)  max deg +4.19  SNDR deg +1.018  err rms 0.2924 mean -0.5585
+rounding_policy           truncate, 14-bit out                       14b  min SFDR 66.06 (float 66.00)  max deg +0.41  SNDR deg +0.031  err rms 0.0419 mean -0.0914
+rounding_policy           nearest, 10-bit out                        10b  min SFDR 65.88 (float 66.00)  max deg +6.25  SNDR deg +0.996  err rms 0.2904 mean +0.0010
+rounding_policy           nearest, 14-bit out                        14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+rounding_policy           nearest_even, 10-bit out                   10b  min SFDR 65.88 (float 66.00)  max deg +6.25  SNDR deg +0.993  err rms 0.2904 mean +0.0003
+rounding_policy           nearest_even, 14-bit out                   14b  min SFDR 65.99 (float 66.00)  max deg +0.34  SNDR deg +0.028  err rms 0.0413 mean +0.0015
+internal_precision        retained, 10-bit out                       10b  min SFDR 65.88 (float 66.00)  max deg +6.25  SNDR deg +0.996  err rms 0.2904 mean +0.0010
+internal_precision        retained, 14-bit out                       14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+internal_precision        slope keeps 4 bits, 10-bit out             10b  min SFDR 65.88 (float 66.00)  max deg +6.23  SNDR deg +0.996  err rms 0.2903 mean +0.0005
+internal_precision        slope keeps 4 bits, 14-bit out             14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+internal_precision        early (integer data and slope), 10-bit out 10b  min SFDR 62.55 (float 66.00)  max deg +12.79  SNDR deg +1.732  err rms 0.3957 mean +0.0032
+internal_precision        early (integer data and slope), 14-bit out 14b  min SFDR 65.61 (float 66.00)  max deg +4.81  SNDR deg +1.013  err rms 0.2886 mean +0.0032
+folded_tau_times_c        8                                          14b  min SFDR 49.63 (float 66.00)  max deg +22.79  SNDR deg +4.914  err rms 0.7532 mean +0.0018
+shared_fir_then_K         8                                          14b  min SFDR 52.46 (float 66.00)  max deg +21.85  SNDR deg +2.921  err rms 0.4452 mean +0.0035
+folded_tau_times_c        10                                         14b  min SFDR 59.01 (float 66.00)  max deg +14.81  SNDR deg +0.851  err rms 0.2288 mean +0.0017
+shared_fir_then_K         10                                         14b  min SFDR 63.72 (float 66.00)  max deg +12.63  SNDR deg +0.276  err rms 0.1073 mean +0.0026
+folded_tau_times_c        12                                         14b  min SFDR 66.60 (float 66.00)  max deg +6.20  SNDR deg +0.063  err rms 0.0692 mean +0.0016
+shared_fir_then_K         12                                         14b  min SFDR 66.60 (float 66.00)  max deg +4.08  SNDR deg +0.043  err rms 0.0495 mean +0.0020
+folded_tau_times_c        14                                         14b  min SFDR 65.26 (float 66.00)  max deg +1.35  SNDR deg +0.030  err rms 0.0436 mean +0.0016
+shared_fir_then_K         14                                         14b  min SFDR 65.45 (float 66.00)  max deg +0.96  SNDR deg +0.027  err rms 0.0418 mean +0.0017
+folded_tau_times_c        16                                         14b  min SFDR 66.03 (float 66.00)  max deg +0.62  SNDR deg +0.027  err rms 0.0414 mean +0.0016
+shared_fir_then_K         16                                         14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+folded_tau_times_c        18                                         14b  min SFDR 66.10 (float 66.00)  max deg +0.44  SNDR deg +0.029  err rms 0.0412 mean +0.0016
+shared_fir_then_K         18                                         14b  min SFDR 65.98 (float 66.00)  max deg +0.47  SNDR deg +0.028  err rms 0.0413 mean +0.0016
+folded_tau_times_c        20                                         14b  min SFDR 66.01 (float 66.00)  max deg +0.46  SNDR deg +0.028  err rms 0.0412 mean +0.0016
+shared_fir_then_K         20                                         14b  min SFDR 65.98 (float 66.00)  max deg +0.46  SNDR deg +0.028  err rms 0.0412 mean +0.0016
+recommended_minus_1       gain_frac 14->13, 10-bit out               10b  min SFDR 65.90 (float 66.00)  max deg +6.50  SNDR deg +0.996  err rms 0.2904 mean +0.0006
+recommended_minus_1       gain_frac 14->13, 14-bit out               14b  min SFDR 66.01 (float 66.00)  max deg +0.57  SNDR deg +0.031  err rms 0.0421 mean +0.0018
+recommended_minus_1       offset_frac 5->4, 10-bit out               10b  min SFDR 65.92 (float 66.00)  max deg +5.83  SNDR deg +1.000  err rms 0.2907 mean -0.0031
+recommended_minus_1       offset_frac 5->4, 14-bit out               14b  min SFDR 66.01 (float 66.00)  max deg +0.35  SNDR deg +0.030  err rms 0.0444 mean -0.0024
+recommended_minus_1       skew_frac 16->15, 10-bit out               10b  min SFDR 66.07 (float 66.00)  max deg +6.27  SNDR deg +0.999  err rms 0.2904 mean +0.0010
+recommended_minus_1       skew_frac 16->15, 14-bit out               14b  min SFDR 66.37 (float 66.00)  max deg +0.81  SNDR deg +0.027  err rms 0.0414 mean +0.0017
+recommended_minus_1       data_frac 3->2, 10-bit out                 10b  min SFDR 66.20 (float 66.00)  max deg +6.60  SNDR deg +1.069  err rms 0.2976 mean +0.0010
+recommended_minus_1       data_frac 3->2, 14-bit out                 14b  min SFDR 65.99 (float 66.00)  max deg +0.52  SNDR deg +0.090  err rms 0.0750 mean +0.0015
+float_then_10b_round      10-bit out                                 10b  min SFDR 66.12 (float 66.00)  max deg +6.23  SNDR deg +0.000  err rms 0.0000 mean +0.0000
+{'amplitude_lsb': 530, 'policy': 'saturate', 'min_sfdr': np.float64(41.187729131297985), 'min_sndr': np.float64(36.53397367742767), 'fraction_out_of_range': np.float64(0.10100446428571429)}
+{'amplitude_lsb': 530, 'policy': 'wrap', 'min_sfdr': np.float64(4.025879667584853), 'min_sndr': np.float64(-2.5295931424394027), 'fraction_out_of_range': np.float64(0.10100446428571429)}
+y (ADC input)                s10  int  10 frac   0  [-512.0000, 511.0000]
+C_i gain register            s16  int   2 frac  14  [0.8750, 1.1249]
+D_i offset register          s10  int   5 frac   5  [-16.0000, 15.9688]
+K_i skew register            s12  int  -4 frac  16  [-0.0312, 0.0312]
+C_i*y product                s25  int  11 frac  14  [-575.9688, 574.8438]
+C_i*y + D_i                  s25  int  11 frac  14  [-591.9688, 590.8126]
+yc corrected sample          s14  int  11 frac   3  [-592.0000, 590.8750]
+d_k difference               s15  int  12 frac   3  [-1182.8750, 1182.8750]
+c_k*d_k largest product      s19  int  12 frac   7  [-1108.9453, 1108.9453]
+FIR accumulator              s19  int  12 frac   7  [-1848.2422, 1848.2422]
+slope                        s12  int  12 frac   0  [-1848.0000, 1848.0000]
+K_i*slope product            s23  int   7 frac  16  [-57.7500, 57.7500]
+yc - correction              s27  int  11 frac  16  [-649.7500, 648.6250]
+output before saturation     s13  int  11 frac   2  [-649.7500, 648.7500]
+[precision_sweep] 38.8 s
