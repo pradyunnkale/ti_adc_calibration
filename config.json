@@ -1,0 +1,10 @@
+{
+    "DESIGN_NAME": "correction_top",
+    "VERILOG_FILES": [
+        "dir::rtl/*.sv"
+    ],
+    "USE_SLANG": true,
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10.0,
+    "IO_DELAY_CONSTRAINT": 20
+}

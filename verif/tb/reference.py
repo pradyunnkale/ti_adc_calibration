@@ -44,9 +44,7 @@ def timing(center, derivative, skew):
 def stream_nodes(adc, gain_delta, offset, skew):
     """Every node for a run of M contiguous words, arrays of shape (M, 4).
 
-    Row r of the result is what the RTL shows in the cycle that captures word
-    r + 2, i.e. it belongs to centre word r + 1. Gain and offset act on the word
-    being captured; skew acts combinationally on the word being output.
+    Row r of the result belongs to centre word r + 1.
     """
     yc = gain_offset(adc, gain_delta, offset)
     flat = yc.reshape(-1)
@@ -55,7 +53,7 @@ def stream_nodes(adc, gain_delta, offset, skew):
     win = flat[idx]
     num_s = slope_numerator(win)
     s = round_half_up(num_s, SLOPE_DEN)
-    c, k = win[..., REACH], skew[2:]
+    c, k = win[..., REACH], skew[1:-1]
     return {"yc": yc, "center": c, "slope_num": num_s, "slope": s,
             "out_num": out_numerator(c, s, k), "unsat": timing_unsaturated(c, s, k),
             "out": timing(c, s, k)}

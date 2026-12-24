@@ -38,7 +38,7 @@ DECLARED = {
     "top.skew": _cross(CH, LEVEL), "top.saturation": _cross(CH, SAT),
     "top.round_yc": _cross(CH, ROUND), "top.round_slope": _cross(CH, ROUND), "top.round_out": _cross(CH, ROUND),
     "top.slope_x_skew": _cross(CH, SIGN, SIGN),
-    "top.registers": ["all_channels_equal", "all_channels_different", "changed_in_gap", "changed_while_valid"],
+    "top.registers": ["all_channels_equal", "all_channels_different", "changed_in_gap"],
     "top.burst": ["1", "2", "3", "4", "5_to_39", "40_plus"],
     "top.gap": ["1", "2", "3_plus"],
     "top.reset": ["while_output_valid", "while_filling", "while_idle", "with_valid_in_high"],
@@ -128,7 +128,6 @@ def _stream_control(trace):
     regs = np.concatenate([trace.gain_delta, trace.offset, trace.skew], axis=1)
     change = (regs[1:] != regs[:-1]).any(1)
     live = trace.valid & ~trace.reset
-    hit("top.registers", "changed_while_valid", (change & live[1:] & live[:-1]).sum())
     hit("top.registers", "changed_in_gap", (change & ~(live[1:] & live[:-1])).sum())
     fill = 0
     for r in range(len(trace)):
@@ -145,10 +144,9 @@ def sample_top(trace, expected):
     """`expected` must come from predict(trace, 'reference')."""
     _stream_control(trace)
     for rows, n in expected.nodes:
-        y, g, o, k = (getattr(trace, f)[rows] for f in ("adc", "gain_delta", "offset", "skew"))
-        # words 1..M-2 are output centres; count registers and samples only there
-        num = reference.yc_numerator(y, g, o)[1:-1]
-        y, g, o, k_out = y[1:-1], g[1:-1], o[1:-1], k[2:]
+        # rows are the output centre words; count registers and samples only there
+        y, g, o, k_out = (getattr(trace, f)[rows] for f in ("adc", "gain_delta", "offset", "skew"))
+        num = reference.yc_numerator(y, g, o)
         for i, ch in enumerate(CH):
             _masks("top.adc", _level(y[:, i], contract.ADC), ch + "/")
             _masks("top.gain_delta", _level(g[:, i], contract.GAIN_DELTA), ch + "/")

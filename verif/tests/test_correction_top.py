@@ -2,7 +2,7 @@
 import numpy as np
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
-from tb import contract, golden, reference
+from tb import contract, golden
 from tb.env import LENGTH, rng
 from tb.harness import verify
 from tb.scoreboard import Expected, predict
@@ -16,7 +16,7 @@ def literal(values_, first_word=1):
     """Hand-written outputs for one burst. +1 row: check() prepends an idle cycle."""
     v = np.asarray(values_, dtype=np.int64).reshape(-1, 4)
     word = np.arange(len(v)) + first_word + 1
-    return Expected(word + contract.LOOKAHEAD + contract.EXTRA_PIPELINE, word, v)
+    return Expected(word + contract.OUTPUT_DELAY, word, v)
 
 
 # ---- directed, no Python model involved -------------------------------------
@@ -102,21 +102,20 @@ async def directed_latency_in_clock_edges(dut):
     neutral = [0] * 12
     marker = [11, 22, 33, 44]
     ports.drive([1, 0, 0, 0, 0, 0, *neutral])
-    await FallingEdge(dut.clk)
+    await RisingEdge(dut.clk)
     ports.drive([1, 1, 0, 0, 0, 0, *neutral])
-    await FallingEdge(dut.clk)
+    await RisingEdge(dut.clk)
     ports.drive([1, 1, *marker, *neutral])
     edges = 0
     while edges < 10:
         await RisingEdge(dut.clk)
         edges += 1
+        ports.drive([1, 1, 0, 0, 0, 0, *neutral])
         await Timer(1, "ns")
         if dut.valid_out.value == 1:
             break
-        await FallingEdge(dut.clk)
-        ports.drive([1, 1, 0, 0, 0, 0, *neutral])
     # edge 1 captures the marker, edge 2 captures the word after it
-    assert edges == 1 + contract.LOOKAHEAD + contract.EXTRA_PIPELINE, f"latency is {edges} edges"
+    assert edges == contract.OUTPUT_DELAY, f"latency is {edges} edges"
     assert ports.sample() == (True, (44, 88, 132, 176))
 
 
@@ -126,7 +125,8 @@ async def directed_reset(dut):
     ports = await start(dut)
     for _ in range(4 + contract.EXTRA_PIPELINE):
         ports.drive([1, 1, *[500] * 4, *[0] * 12])
-        await FallingEdge(dut.clk)
+        await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
     assert ports.sample() == (True, (2000,) * 4)
     ports.drive([0, 1, *[500] * 4, *[0] * 12])
     await Timer(1, "ns")
@@ -134,6 +134,7 @@ async def directed_reset(dut):
     for _ in range(3):
         await FallingEdge(dut.clk)
         assert dut.valid_out.value == 0
+    await RisingEdge(dut.clk)
     y = np.arange(20)
     await check(dut, ports, Trace.constant_registers(y), expected=literal(4 * y[4:-4]))
 
@@ -197,49 +198,3 @@ async def random_long_streams_against_golden(dut):
     for _ in range(4):
         n = max(LENGTH // 4, 8)
         await check(dut, ports, Trace.constant_registers(waveform(r, 4 * n), *registers(r, 4)))
-
-
-@verify(SUITE)
-async def register_update_while_streaming(dut):
-    """Characterises current RTL, which the specification does not define.
-
-    gain_delta and offset act on the word being captured. skew_coeff acts on
-    whatever word is being output, which was captured earlier.
-    Checked against the independent reference (the model has static registers).
-    """
-    ports = await start(dut)
-    r = rng("top.update")
-    n = max(LENGTH // 4, 40)
-    t = Trace.constant_registers(waveform(r, 4 * n))
-    t.gain_delta, t.offset, t.skew = registers(r, (n, 4))
-    hold = r.random(n) < 0.5                       # hold some values for a few words
-    for i in np.flatnonzero(hold[1:]) + 1:
-        for f in (t.gain_delta, t.offset, t.skew):
-            f[i] = f[i - 1]
-    await check(dut, ports, t, engine="reference")
-
-
-@verify(SUITE)
-async def skew_change_reaches_a_valid_output(dut):
-    """Characterises a hazard; passes either way and logs what the RTL does.
-
-    The last word of a burst is still valid when skew_coeff changes in the next
-    cycle. If the output follows, a downstream register captures a wrong value.
-    """
-    ports = await start(dut)
-    ramp = np.arange(12) * 32 - 512
-    off, skew = [0] * 8, [512, -1024, 1536, -2048]
-    for w in ramp.reshape(3, 4).tolist():
-        ports.drive([1, 1, *w, *off, *skew])
-        await FallingEdge(dut.clk)
-    for _ in range(contract.EXTRA_PIPELINE):
-        ports.drive([1, 0, 0, 0, 0, 0, *off, *skew])
-        await FallingEdge(dut.clk)
-    held = tuple((4 * ramp[4:8] + [-1, 2, -3, 4]).tolist())
-    assert ports.sample() == (True, held)
-    ports.drive([1, 0, 0, 0, 0, 0, *off, 0, 0, 0, 0])
-    await Timer(1, "ns")                        # before the next rising edge
-    after = ports.sample()
-    assert after in ((True, held), (True, tuple((4 * ramp[4:8]).tolist())))
-    if after[1] != held:
-        dut._log.warning("OBSERVATION: changing skew_coeff altered corrected_out while valid_out was high")

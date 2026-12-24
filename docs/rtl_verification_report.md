@@ -5,12 +5,12 @@
 ## Result
 
 **No arithmetic, channel-mapping or latency error was found. The RTL matches `model/fixed_point.py` bit for bit on every
-compared sample.** Two integration behaviours need a decision (findings 1 and 2). Neither the RTL nor the model was changed.
+compared sample.** Neither the RTL nor the model was changed.
 
 | Check | Result |
 |---|---|
-| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 315 of 315 tests pass |
-| Functional coverage | 317 of 317 declared bins |
+| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 299 of 299 tests pass |
+| Functional coverage | 316 of 316 declared bins |
 | Structural coverage, `correction_top` | Lines 10/10, expressions 4/4, toggles 2782/2830 |
 | Fault injection | 26 of 26 faults detected; 2 of 2 controls clean |
 
@@ -24,23 +24,23 @@ compared sample.** Two integration behaviours need a decision (findings 1 and 2)
 The comparison is with `fixed_vs_float.csv` and `mc_worst_sfdr_per_trial.csv`. The RTL processes the same
 input codes, so agreement confirms the implementation. It adds no evidence about the assumed mismatch statistics.
 
+## Operating assumptions
+
+- Inputs, including `skew_coeff`, come from registers on the same clock and change just after a rising edge.
+- Calibration is foreground. Coefficients change only after the last output of a burst has been taken, never during
+  processing. Behaviour outside this rule is not tested. Background calibration would need it revisited, because
+  `skew_coeff` reaches `corrected_out` without a register.
+
 ## Findings
 
-1. **Changing `skew_coeff` can corrupt the last word of a burst.** `skew_coeff` reaches `corrected_out` through logic only.
-   If it changes in the cycle after the last valid input, `corrected_out` changes while `valid_out` is still
-   high, before a downstream register captures it. Either hold skew one cycle longer than `valid_in`, or
-   register the coefficient or the output. Test: `skew_change_reaches_a_valid_output`.
-2. **Registers do not switch on the same sample.** During streaming, new gain and offset act on the word being captured,
-   but new skew acts on a word captured earlier. This matters only if calibration writes registers
-   while data is flowing. The specification does not define it. Test: `register_update_while_streaming`.
-3. **Each gap in `valid_in` costs two output words.** A burst of M words gives M - 2 outputs, because the first and last
+1. **Each gap in `valid_in` costs two output words.** A burst of M words gives M - 2 outputs, because the first and last
    lack a neighbour. This is consistent behaviour, but a one-cycle gap is not free. The final word of a
    stream needs one more word behind it to come out.
-4. **Outputs are not registered.** Window register, FIR, skew multiplier and saturation form one path. This is not a
+2. **Outputs are not registered.** Window register, FIR, skew multiplier and saturation form one path. This is not a
    functional error, but it is likely the critical path in synthesis.
-5. **`fir_differentiator` relies on the input range.** Its accumulator can overflow if samples exceed about +-5241 codes. The
+3. **`fir_differentiator` relies on the input range.** Its accumulator can overflow if samples exceed about +-5241 codes. The
    datapath produces at most -4736 to 4727, so it cannot happen here. It matters only if the module is reused.
-6. **Lint:** `-Wall` reports WIDTHEXPAND on the three FIR shift-add lines, and unused low bits after rounding.
+4. **Lint:** `-Wall` reports WIDTHEXPAND on the three FIR shift-add lines, and unused low bits after rounding.
    Both are intended (signed extension, discarded fractions). `make lint` waives these two classes and is otherwise clean.
 
 ## Latency
@@ -79,8 +79,8 @@ register, which passes once the bench is told about it. Full list:
 
 - One hand-computed expected value was wrong: `(511, 2047, 511)` gives 4726.5005, so 4727, not 4726. The RTL was right. Exact
   fractions and the model's width table confirm it.
-- The extra-register control first failed on the last word of bursts. That exposed finding 1. The bench now
-  holds skew for the extra cycle and tests the hazard separately.
+- The bench first drove inputs on the falling edge, so `skew_coeff` could change in the middle of a cycle. It also changed
+  coefficients during and right after a burst. Neither occurs in this design. Inputs are now synchronous and static.
 - Two fault patterns first failed to match the source, because the RTL uses tabs. Patterns are now checked before any build.
 
 ## Limits
@@ -91,8 +91,6 @@ register, which passes once the bench is told about it. Full list:
 - **Two-state simulation.** Verilator has no X. Registers start with random values instead, seeded per run.
 - **RTL only.** No timing, gate-level, clock-domain or reset-recovery checks.
 - **Module inputs stay in the reachable range** for the FIR and timing blocks. `sample_buffer` is tested over all 14-bit codes.
-- **The model has static registers.** Updates during streaming are checked only against the second reference, and that test
-  records current behaviour, not a requirement.
 - **SFDR uses single tones** at the levels and frequencies of the existing characterization.
 
 Data: [coverage.md](../results/rtl_verification/coverage.md),

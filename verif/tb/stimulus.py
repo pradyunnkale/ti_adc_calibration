@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .contract import ADC, GAIN_DELTA, OFFSET, SKEW
+from .contract import ADC, EXTRA_PIPELINE, GAIN_DELTA, LOOKAHEAD, OFFSET, OUTPUT_DELAY, SKEW
 
 
 def values(rng, limits, shape):
@@ -75,9 +75,11 @@ def idle(rng, rows, reset=False):
     return Trace(np.zeros(rows, bool), np.full(rows, reset), values(rng, ADC, (rows, 4)), g, o, s)
 
 
-def hold_skew(gap, burst):
-    """Skew must stay valid for one cycle after the burst (see contract.py)."""
-    gap.skew[0] = burst.skew[-1]
+def hold_registers(gap, burst):
+    """Registers stay put until the last word is out; they may change after that."""
+    rows = OUTPUT_DELAY - LOOKAHEAD
+    for name in ("gain_delta", "offset", "skew"):
+        getattr(gap, name)[:rows] = getattr(burst, name)[-1]
     return gap
 
 
@@ -90,7 +92,7 @@ def random_trace(rng, rows):
         burst = Trace.constant_registers(waveform(rng, 4 * m), *registers(rng, 4))
         parts.append(burst)
         kind = rng.random()
-        gap = lambda n, reset=False: hold_skew(idle(rng, int(n), reset), burst)
+        gap = lambda n, reset=False: hold_registers(idle(rng, int(n) + EXTRA_PIPELINE, reset), burst)
         if kind < 0.12:                     # reset while the burst is still arriving
             burst.reset[int(rng.integers(m)):] = True
         if kind < 0.9 or m < 3:             # else a short reset between bursts

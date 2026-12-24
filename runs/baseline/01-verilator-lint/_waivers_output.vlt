@@ -1,0 +1,21 @@
+// DESCRIPTION: Verilator output: Waivers generated with --waiver-output
+
+`verilator_config
+
+// Below are suggested waivers. You have three options:
+//   1. Fix the reason for the linter warning in the Verilog sources
+//   2. Keep the waiver permanently if you are sure it is okay
+//   3. Keep the waiver temporarily to suppress the output
+
+// lint_off -rule WIDTHEXPAND -file "*/home/prady/projects/ti-adc-calibration/rtl/fir_differentiator.sv" -match "Operator SUB expects 19 bits on the RHS, but RHS's VARREF 'd1' generates 15 bits.*"
+
+// lint_off -rule WIDTHEXPAND -file "*/home/prady/projects/ti-adc-calibration/rtl/fir_differentiator.sv" -match "Operator SHIFTL expects 18 bits on the LHS, but LHS's VARREF 'd2' generates 15 bits.*"
+
+// lint_off -rule WIDTHEXPAND -file "*/home/prady/projects/ti-adc-calibration/rtl/fir_differentiator.sv" -match "Operator SUB expects 17 bits on the RHS, but RHS's VARREF 'd3' generates 15 bits.*"
+
+// lint_off -rule UNUSEDSIGNAL -file "*/home/prady/projects/ti-adc-calibration/rtl/fir_differentiator.sv" -match "Bits of signal are not used: 'rounded'[6:0]*"
+
+// lint_off -rule UNUSEDSIGNAL -file "*/home/prady/projects/ti-adc-calibration/rtl/gain_offset.sv" -match "Bits of signal are not used: 'rounded'[10:0]*"
+
+// lint_off -rule UNUSEDSIGNAL -file "*/home/prady/projects/ti-adc-calibration/rtl/timing_correction.sv" -match "Bits of signal are not used: 'biased'[13:0]*"
+

@@ -2,7 +2,7 @@
 
 Seeds [1, 2, 3, 4], length 8000. Only stimulus that passed its check is counted.
 
-## Functional: 317/317 bins
+## Functional: 316/316 bins
 
 | Point | Bins hit | Missing |
 |---|---|---|
@@ -30,7 +30,7 @@ Seeds [1, 2, 3, 4], length 8000. Only stimulus that passed its check is counted.
 | top.round_slope | 16/16 | - |
 | top.round_out | 16/16 | - |
 | top.slope_x_skew | 16/16 | - |
-| top.registers | 4/4 | - |
+| top.registers | 3/3 | - |
 | top.burst | 6/6 | - |
 | top.gap | 3/3 | - |
 | top.reset | 4/4 | - |

@@ -21,24 +21,26 @@ def predict(trace, engine="golden"):
     for a, b in trace.runs():
         if b - a < contract.WINDOW_WORDS:
             continue
-        k = contract.SKEW_CYCLE_OFFSET
-        regs = [trace.gain_delta[a:b], trace.offset[a:b], trace.skew[a + k:b + k]]
+        # registers are static until the last output of the run has been taken
+        held = slice(a, b + contract.OUTPUT_DELAY - contract.LOOKAHEAD)
+        live = ~trace.reset[held]
+        regs = [getattr(trace, f)[a:b] for f in ("gain_delta", "offset", "skew")]
+        if any((getattr(trace, f)[held][live] != r[0]).any() for f, r in zip(("gain_delta", "offset", "skew"), regs)):
+            raise ValueError("illegal stimulus: registers changed while data was being processed")
         n = reference.stream_nodes(trace.adc[a:b], *regs)
         if engine == "golden":
-            if any((r != r[0]).any() for r in regs):
-                raise ValueError("the golden model needs constant registers within a run")
             v = golden.stream(trace.adc[a:b], *(r[0] for r in regs))
         else:
             v = n["out"]
-        cycles.append(np.arange(a + contract.WINDOW_WORDS - 1, b))
-        vals.append(v)
-        nodes.append((slice(a, b), n))
+        word = np.arange(a + 1, b - 1)
+        # an asynchronous reset kills words that are captured but not yet output
+        keep = np.array([not trace.reset[w + 2:w + contract.OUTPUT_DELAY + 1].any() for w in word])
+        cycles.append(word[keep])
+        vals.append(v[keep])
+        nodes.append((word[keep], {k: a_[keep] for k, a_ in n.items() if k != "yc"}))
     cyc = np.concatenate(cycles) if cycles else np.zeros(0, int)
     val = np.concatenate(vals) if vals else np.zeros((0, 4), int)
-    if contract.EXTRA_PIPELINE:                 # reset also kills words inside the pipeline
-        keep = np.array([not trace.reset[c:c + contract.EXTRA_PIPELINE + 1].any() for c in cyc], bool)
-        cyc, val = cyc[keep], val[keep]
-    return Expected(cyc + contract.EXTRA_PIPELINE, cyc - contract.LOOKAHEAD, val, nodes)
+    return Expected(cyc + contract.OUTPUT_DELAY, cyc, val, nodes)
 
 
 class Scoreboard:

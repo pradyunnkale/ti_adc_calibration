@@ -4,7 +4,7 @@ from collections import deque
 import cocotb
 import numpy as np
 from cocotb.clock import Clock
-from cocotb.triggers import FallingEdge, RisingEdge, Timer
+from cocotb.triggers import RisingEdge, Timer
 
 from tb import contract
 from tb.coverage import hit
@@ -25,8 +25,9 @@ class Bench:
         self.dut.n_rst.value = 0
         self.dut.valid_in.value = 0
         cocotb.start_soon(Clock(self.dut.clk, 10, unit="ns").start())
-        await FallingEdge(self.dut.clk)
-        await FallingEdge(self.dut.clk)
+        await RisingEdge(self.dut.clk)
+        await RisingEdge(self.dut.clk)
+        await Timer(1, "ns")
         self.dut.n_rst.value = 1
 
     async def word(self, w, valid=1):
@@ -34,7 +35,8 @@ class Bench:
         for p, v in zip(self.inp, w):
             p.value = int(v)
         self.dut.valid_in.value = valid
-        await FallingEdge(self.dut.clk)
+        await RisingEdge(self.dut.clk)
+        await Timer(1, "ns")                   # inputs then change 1 ns after the edge, like flip-flops
         return int(self.dut.window_valid.value), [p.value.to_signed() for p in self.win]
 
 

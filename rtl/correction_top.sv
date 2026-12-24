@@ -1,54 +1,71 @@
 module correction_top (
-	input logic clk,
-	input logic n_rst,
-	input logic valid_in,
-	input logic signed [9:0] adc_in[4],
-	input logic signed [11:0] gain_delta[4],
-	input logic signed [9:0] offset_coeff[4],
-	input logic signed [11:0] skew_coeff[4],
-	output logic signed [11:0] corrected_out[4],
-	output logic valid_out
+    input logic clk,
+    input logic n_rst,
+    input logic valid_in,
+    input logic signed [9:0] adc_in[4],
+    input logic signed [11:0] gain_delta[4],
+    input logic signed [9:0] offset_coeff[4],
+    input logic signed [11:0] skew_coeff[4],
+    output logic signed [11:0] corrected_out[4],
+    output logic valid_out
 );
 
-	logic signed [13:0] yc[4];
-	logic signed [13:0] window[12];
+    logic signed [13:0] yc[4];
+    logic signed [13:0] window[12];
 
-	sample_buffer BUFFER (
-		.clk(clk),
-		.n_rst(n_rst),
-		.valid_in(valid_in),
-		.corrected_in(yc),
-		.window(window),
-		.window_valid(valid_out)
-	);
+    logic window_valid;
+    logic fir_valid;
 
-	generate
-		for (genvar i = 0; i < 4; i++) begin : gen_lane
-		
-			logic signed [13:0] center;
-			logic signed [11:0] derivative;
+    sample_buffer BUFFER (
+        .clk(clk),
+        .n_rst(n_rst),
+        .valid_in(valid_in),
+        .corrected_in(yc),
+        .window(window),
+        .window_valid(window_valid)
+    );
 
-			gain_offset GO (
-				.adc_in(adc_in[i]),
-				.gain_delta(gain_delta[i]),
-				.offset_coeff(offset_coeff[i]),
-				.corrected_out(yc[i])
-			);
+    always_ff @(posedge clk or negedge n_rst) begin
+        if (!n_rst) begin
+            fir_valid <= 1'b0;
+            valid_out <= 1'b0;
+        end else begin
+            fir_valid <= window_valid;
+            valid_out <= fir_valid;
+        end
+    end
 
-			fir_differentiator FIR (
-				.samples(window[i:i+8]),
-				.derivative(derivative),
-				.center(center)
-			);
+    generate
+        for (genvar i = 0; i < 4; i++) begin : gen_lane
+        
+            logic signed [13:0] center;
+            logic signed [11:0] derivative;
 
-			timing_correction TC (
-				.center(center),
-				.derivative(derivative),
-				.skew_coeff(skew_coeff[i]),
-				.corrected_out(corrected_out[i])
-			);
+            gain_offset GO (
+                .adc_in(adc_in[i]),
+                .gain_delta(gain_delta[i]),
+                .offset_coeff(offset_coeff[i]),
+                .corrected_out(yc[i])
+            );
 
-		end
-	endgenerate
+            fir_differentiator FIR (
+                .clk(clk),
+                .n_rst(n_rst),
+                .samples(window[i:i+8]),
+                .derivative(derivative),
+                .center(center)
+            );
+
+            timing_correction TC (
+                .clk(clk),
+                .n_rst(n_rst),
+                .center(center),
+                .derivative(derivative),
+                .skew_coeff(skew_coeff[i]),
+                .corrected_out(corrected_out[i])
+            );
+
+        end
+    endgenerate
 
 endmodule

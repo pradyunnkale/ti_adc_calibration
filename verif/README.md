@@ -44,13 +44,19 @@ seed with the same `LENGTH`, for example `make correction_top SEEDS=5 LENGTH=200
 | `tests/` | One test module per RTL module, plus `test_sfdr.py` |
 | `faults.py`, `run.py` | Fault list; build, parallel runs and reports |
 
+## Stimulus rules
+
+- All `correction_top` inputs, including `skew_coeff`, change just after a rising clock edge, as if driven by flip-flops. Only
+  reset is also asserted between edges, because it is asynchronous.
+- Calibration is foreground: gain, offset and skew are static until the last output of a burst has been taken.
+  The predictor rejects a trace that breaks this rule.
+
 ## Extending it
 
-- **Pipeline stage after the window:** change the default of `EXTRA_PIPELINE` in `tb/contract.py`. Check
-  `SKEW_CYCLE_OFFSET` too: it states which cycle's `skew_coeff` a word uses, and depends on where the register goes.
+- **Pipeline stage after the window:** change the default of `EXTRA_PIPELINE` in `tb/contract.py`.
   `make faults` proves the setting on a copy of the RTL with one extra output register.
 - **Pipeline stage before the window** (for example inside `gain_offset`): the same latency setting applies, but the
-  module bench needs a clock, and the skew offset must be set to match.
+  module bench needs a clock.
 - **Calibration engine:** add its suite to `SUITES` in `run.py` and its bins to `DECLARED` in `tb/coverage.py`.
   `model/calibration.py` holds the reference estimators. At top level it would drive the registers that
   `Trace` drives now, so the predictor and scoreboard can stay.

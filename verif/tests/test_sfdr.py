@@ -30,18 +30,18 @@ async def records(dut, ports, raw, est):
     regs = quantise_parameters(*est, None, golden.FMT, fir_ints=list(golden.INTS))
     ports_regs = golden.rtl_regs(regs)
     want = golden.run(raw, *ports_regs).reshape(len(raw), -1, 4)
-    traces, cycles, at = [], [], 0
+    traces, words, at = [], [], 0
     for y in raw:
         w = y.reshape(-1, 4)
         t = Trace.constant_registers(np.concatenate([w[:1], w[-1:], w, w[:1]]), *ports_regs)
         t.valid[0] = False                                      # flush the previous record
         traces.append(t)
-        cycles.append(at + 3 + np.arange(len(w)))
+        words.append(at + 2 + np.arange(len(w)))
         at += len(t)
-    cycles = np.concatenate(cycles)
+    words = np.concatenate(words)
     traces.append(Trace.constant_registers(np.zeros((1 + contract.EXTRA_PIPELINE, 4)), *ports_regs,
                                            valid=[False] * (1 + contract.EXTRA_PIPELINE)))
-    board = await play(dut, ports, Trace.join(traces), Expected(cycles + contract.EXTRA_PIPELINE, cycles - contract.LOOKAHEAD, want.reshape(-1, 4)))
+    board = await play(dut, ports, Trace.join(traces), Expected(words + contract.OUTPUT_DELAY, words, want.reshape(-1, 4)))
     board.finish()
     return np.array(board.outputs, dtype=float).reshape(raw.shape) / 2 ** golden.FMT.out_frac
 
