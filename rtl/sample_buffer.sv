@@ -9,16 +9,18 @@ module sample_buffer (
 
 	logic [2:0] filled;
 
+	always_ff @(posedge clk) begin
+			window[0:3] <= window[4:7];
+			window[4:7] <= window[8:11];
+			window[8:11] <= corrected_in;
+	end
+
 	always_ff @(posedge clk or negedge n_rst) begin
 		if (!n_rst) begin
 			filled <= 3'b000;
 		end else if (!valid_in) begin
 			filled <= 3'b000;
 		end else begin
-			window[0:3] <= window[4:7];
-			window[4:7] <= window[8:11];
-			window[8:11] <= corrected_in;
-
 			filled <= {filled[1:0], 1'b1};
 		end
 	end

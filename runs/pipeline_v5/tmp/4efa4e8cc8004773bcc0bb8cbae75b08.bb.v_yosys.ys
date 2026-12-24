@@ -1,0 +1,4 @@
+verilog_defines -DUSE_POWER_PINS
+read_verilog -sv -lib /home/prady/projects/ti-adc-calibration/runs/pipeline_v5/tmp/4efa4e8cc8004773bcc0bb8cbae75b08.bb.v
+blackbox
+write_verilog -noattr -noexpr -nohex -nodec -defparam -blackboxes /home/prady/projects/ti-adc-calibration/runs/pipeline_v5/tmp/4efa4e8cc8004773bcc0bb8cbae75b08.bb.v

@@ -15,11 +15,13 @@ module correction_top (
 
     logic window_valid;
     logic fir_valid;
+	logic go_valid;
+	logic product_valid;
 
     sample_buffer BUFFER (
         .clk(clk),
         .n_rst(n_rst),
-        .valid_in(valid_in),
+        .valid_in(go_valid),
         .corrected_in(yc),
         .window(window),
         .window_valid(window_valid)
@@ -29,9 +31,13 @@ module correction_top (
         if (!n_rst) begin
             fir_valid <= 1'b0;
             valid_out <= 1'b0;
+			go_valid <= 1'b0;
+			product_valid <= 1'b0;
         end else begin
-            fir_valid <= window_valid;
-            valid_out <= fir_valid;
+			go_valid <= valid_in;
+			fir_valid <= window_valid;
+			product_valid <= fir_valid;
+			valid_out <= product_valid;
         end
     end
 
@@ -42,6 +48,7 @@ module correction_top (
             logic signed [11:0] derivative;
 
             gain_offset GO (
+				.clk(clk),
                 .adc_in(adc_in[i]),
                 .gain_delta(gain_delta[i]),
                 .offset_coeff(offset_coeff[i]),
@@ -50,7 +57,6 @@ module correction_top (
 
             fir_differentiator FIR (
                 .clk(clk),
-                .n_rst(n_rst),
                 .samples(window[i:i+8]),
                 .derivative(derivative),
                 .center(center)
@@ -58,7 +64,6 @@ module correction_top (
 
             timing_correction TC (
                 .clk(clk),
-                .n_rst(n_rst),
                 .center(center),
                 .derivative(derivative),
                 .skew_coeff(skew_coeff[i]),

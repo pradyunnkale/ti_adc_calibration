@@ -1,6 +1,5 @@
 module fir_differentiator (
 	input logic clk,
-	input logic n_rst,
 	input logic signed [13:0] samples[9],
 	output logic signed [11:0] derivative,
 	output logic signed [13:0] center
@@ -19,14 +18,9 @@ module fir_differentiator (
 	logic signed [18:0] accumulator;
 	logic signed [18:0] rounded;
 
-	always_ff @(posedge clk or negedge n_rst) begin
-		if (!n_rst) begin
-			derivative <= 0;
-			center <= 0;
-		end else begin
-			derivative <= next_derivative;
-			center <= next_center;
-		end
+	always_ff @(posedge clk) begin
+		derivative <= next_derivative;
+		center <= next_center;
 	end
 
 	always_comb begin

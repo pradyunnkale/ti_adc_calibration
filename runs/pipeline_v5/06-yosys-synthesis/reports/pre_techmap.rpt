@@ -1,0 +1,39 @@
+108. Printing statistics.
+
+=== correction_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9248 wires
+    10481 wire bits
+       55 public wires
+     1286 public wire bits
+        9 ports
+      228 port bits
+    10000 cells
+      257   $_ANDNOT_
+     1240   $_AND_
+        6   $_DFF_PN0_
+      500   $_DFF_P_
+      292   $_MUX_
+     3456   $_NAND_
+       85   $_NOR_
+       24   $_NOT_
+      700   $_ORNOT_
+      374   $_OR_
+     1310   $_XNOR_
+     1756   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFF_PN0_ is unknown!
+   Area for cell type $_DFF_P_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
