@@ -117,8 +117,11 @@ def quantise_parameters(gain_est, offset_est, skew_est, coeffs, fmt, fir_ints=No
 
 
 def _per_sample(reg, ndim_samples, n):
-    """(..., 4) register -> broadcastable (..., 1.., n) sample array."""
-    reg = np.asarray(reg)
+    """(..., 4) register -> broadcastable (..., 1.., n) sample array.
+
+    Widened to int64 here: shifting a narrower register would overflow silently.
+    """
+    reg = np.asarray(reg, dtype=np.int64)
     reg = reg.reshape(reg.shape[:-1] + (1,) * (ndim_samples - reg.ndim) + (NUM_CHANNELS,))
     return reg[..., np.arange(n) % NUM_CHANNELS]
 

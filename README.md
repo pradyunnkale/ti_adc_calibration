@@ -1,10 +1,13 @@
 # TI-ADC digital calibration
 
 Behavioural model and algorithm characterization for a four-channel, 10-bit, 400 MS/s
-time-interleaved ADC with foreground gain, offset and timing-skew calibration. There is no RTL yet.
+time-interleaved ADC with foreground gain, offset and timing-skew calibration. The correction datapath RTL is in `rtl/`.
 
 The results and the recommended RTL specification are in
 [docs/characterization_report.md](docs/characterization_report.md).
+
+The RTL is verified with cocotb and Verilator: see [verif/README.md](verif/README.md) and
+[docs/rtl_verification_report.md](docs/rtl_verification_report.md).
 
 ## Setup
 
@@ -30,6 +33,9 @@ files of the sweep and Monte Carlo stages.
 | `sensitivity.py` | One-at-a-time sensitivity, aperture jitter, common delay |
 | `pareto.py` | Complexity estimates and architecture selection |
 
+Run on its own after `monte_carlo.py`: `rounding_pareto.py` compares rounding points in the 9-tap
+datapath (output only, after gain and offset, after the slope), about 1 minute.
+
 Not part of `run_all.py`, because they need ngspice and a SKY130 PDK:
 
 | Script | Purpose |
@@ -45,7 +51,9 @@ Full results go to `results/characterization/`, quick results to `results/charac
 
     model/              floating-point and bit-accurate models, FIR design, metrics, cost estimates
     characterization/   experiments and configuration
-    tests/              pytest suite
+    tests/              pytest suite for the models
+    rtl/                SystemVerilog correction datapath
+    verif/              cocotb testbenches, coverage and fault injection
     baseline/           untouched copy of the original source and results, with checksums
     results/            original plots, plus characterization/
 

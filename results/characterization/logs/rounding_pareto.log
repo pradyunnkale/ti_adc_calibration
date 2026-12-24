@@ -1,0 +1,47 @@
+12b after G+O and slope  yc.0  slope.0  cost 2032 regs  88  p1 63.86 (-2.47 [-3.35,-1.64]) med 69.74 min 62.20 loss 13.16 sndr 52.614 pass 1000/1000 *
+12b after G+O and slope  yc.1  slope.0  cost 2076 regs  96  p1 66.17 (-0.15 [-0.86,+0.07]) med 72.37 min 63.72 loss 5.99 sndr 53.284 pass 1000/1000 *
+12b after G+O and slope  yc.2  slope.0  cost 2120 regs 104  p1 66.37 (+0.04 [-0.57,+0.20]) med 72.92 min 63.98 loss 3.74 sndr 53.474 pass 1000/1000 *
+12b after G+O and slope  yc.3  slope.0  cost 2164 regs 112  p1 66.19 (-0.14 [-0.14,+0.16]) med 73.25 min 63.92 loss 3.94 sndr 53.519 pass 1000/1000 
+12b after G+O            yc.0  slope.4  cost 2192 regs  88  p1 63.85 (-2.48 [-3.35,-1.63]) med 69.74 min 62.21 loss 13.15 sndr 52.614 pass 1000/1000 
+12b after G+O and slope  yc.4  slope.0  cost 2208 regs 120  p1 66.36 (+0.04 [-0.14,+0.07]) med 73.32 min 64.06 loss 1.03 sndr 53.531 pass 1000/1000 
+12b after G+O and slope  yc.5  slope.0  cost 2252 regs 128  p1 66.26 (-0.06 [-0.09,+0.06]) med 73.24 min 64.08 loss 0.56 sndr 53.534 pass 1000/1000 
+12b after G+O            yc.1  slope.5  cost 2288 regs  96  p1 66.18 (-0.15 [-0.87,+0.07]) med 72.36 min 63.73 loss 5.98 sndr 53.284 pass 1000/1000 *
+12b after G+O and slope  yc.6  slope.0  cost 2296 regs 136  p1 66.32 (-0.00 [-0.05,+0.04]) med 73.30 min 64.06 loss 0.28 sndr 53.536 pass 1000/1000 
+12b after G+O            yc.2  slope.6  cost 2384 regs 104  p1 66.39 (+0.07 [-0.56,+0.21]) med 72.92 min 63.99 loss 3.74 sndr 53.474 pass 1000/1000 *
+12b after G+O and slope  yc.8  slope.0  cost 2384 regs 152  p1 66.30 (-0.03 [-0.03,+0.02]) med 73.28 min 64.08 loss 0.15 sndr 53.535 pass 1000/1000 
+12b after G+O and slope  yc.10 slope.0  cost 2472 regs 168  p1 66.29 (-0.04 [-0.04,+0.03]) med 73.28 min 64.06 loss 0.11 sndr 53.535 pass 1000/1000 
+12b after G+O            yc.3  slope.7  cost 2480 regs 112  p1 66.19 (-0.13 [-0.13,+0.16]) med 73.24 min 63.96 loss 3.96 sndr 53.519 pass 1000/1000 
+12b after slope          yc.14 slope.0  cost 2548 regs 200  p1 66.29 (-0.04 [-0.04,+0.02]) med 73.28 min 64.06 loss 0.10 sndr 53.535 pass 1000/1000 
+12b after G+O and slope  yc.12 slope.0  cost 2560 regs 184  p1 66.30 (-0.03 [-0.03,+0.01]) med 73.27 min 64.06 loss 0.10 sndr 53.534 pass 1000/1000 
+12b after G+O            yc.4  slope.8  cost 2576 regs 120  p1 66.37 (+0.04 [-0.12,+0.07]) med 73.31 min 64.04 loss 1.00 sndr 53.531 pass 1000/1000 
+12b after G+O            yc.5  slope.9  cost 2672 regs 128  p1 66.26 (-0.07 [-0.07,+0.08]) med 73.24 min 64.06 loss 0.56 sndr 53.534 pass 1000/1000 
+12b after G+O            yc.6  slope.10 cost 2768 regs 136  p1 66.29 (-0.04 [-0.04,+0.04]) med 73.27 min 64.04 loss 0.31 sndr 53.535 pass 1000/1000 
+12b after G+O            yc.8  slope.12 cost 2960 regs 152  p1 66.31 (-0.01 [-0.03,+0.02]) med 73.28 min 64.07 loss 0.14 sndr 53.536 pass 1000/1000 
+12b after G+O            yc.10 slope.14 cost 3152 regs 168  p1 66.33 (+0.00 [-0.01,+0.00]) med 73.29 min 64.07 loss 0.07 sndr 53.534 pass 1000/1000 
+12b after G+O            yc.12 slope.16 cost 3344 regs 184  p1 66.32 (-0.00 [-0.00,+0.01]) med 73.28 min 64.07 loss 0.04 sndr 53.534 pass 1000/1000 
+12b end only             yc.14 slope.18 cost 3436 regs 200  p1 66.33 (+0.00 [+0.00,+0.00]) med 73.28 min 64.07 loss 0.00 sndr 53.534 pass 1000/1000 
+10b after G+O and slope  yc.0  slope.0  cost 2032 regs  88  p1 61.39 (-3.44 [-3.92,-3.09]) med 64.68 min 60.29 loss 10.56 sndr 51.874 pass 1000/1000 *
+10b after G+O and slope  yc.1  slope.0  cost 2076 regs  96  p1 61.37 (-3.46 [-4.13,-2.96]) med 66.21 min 60.57 loss 11.48 sndr 52.327 pass 1000/1000 
+10b after G+O and slope  yc.2  slope.0  cost 2120 regs 104  p1 64.94 (+0.12 [-0.22,+0.56]) med 69.66 min 63.56 loss 5.88 sndr 52.568 pass 1000/1000 *
+10b after G+O and slope  yc.3  slope.0  cost 2164 regs 112  p1 65.25 (+0.43 [-0.17,+0.77]) med 70.15 min 63.64 loss 3.50 sndr 52.618 pass 1000/1000 *
+10b after G+O            yc.0  slope.4  cost 2192 regs  88  p1 61.37 (-3.46 [-3.91,-3.09]) med 64.69 min 60.26 loss 10.51 sndr 51.873 pass 1000/1000 
+10b after G+O and slope  yc.4  slope.0  cost 2208 regs 120  p1 65.01 (+0.19 [-0.07,+0.49]) med 70.06 min 63.55 loss 1.54 sndr 52.631 pass 1000/1000 
+10b after G+O and slope  yc.5  slope.0  cost 2252 regs 128  p1 64.85 (+0.03 [-0.09,+0.34]) med 69.98 min 63.58 loss 1.39 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.1  slope.5  cost 2288 regs  96  p1 61.35 (-3.48 [-4.12,-2.98]) med 66.20 min 60.56 loss 11.50 sndr 52.327 pass 1000/1000 
+10b after G+O and slope  yc.6  slope.0  cost 2296 regs 136  p1 64.89 (+0.06 [-0.07,+0.32]) med 69.97 min 63.55 loss 0.39 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.2  slope.6  cost 2384 regs 104  p1 64.91 (+0.09 [-0.27,+0.53]) med 69.67 min 63.58 loss 5.93 sndr 52.568 pass 1000/1000 
+10b after G+O and slope  yc.8  slope.0  cost 2384 regs 152  p1 64.84 (+0.02 [-0.04,+0.10]) med 69.96 min 63.57 loss 0.20 sndr 52.633 pass 1000/1000 
+10b after G+O and slope  yc.10 slope.0  cost 2472 regs 168  p1 64.83 (+0.00 [-0.04,+0.02]) med 69.98 min 63.62 loss 0.15 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.3  slope.7  cost 2480 regs 112  p1 65.15 (+0.32 [-0.18,+0.71]) med 70.15 min 63.65 loss 3.41 sndr 52.618 pass 1000/1000 
+10b after slope          yc.14 slope.0  cost 2548 regs 200  p1 64.84 (+0.01 [-0.04,+0.03]) med 69.97 min 63.62 loss 0.14 sndr 52.632 pass 1000/1000 
+10b after G+O and slope  yc.12 slope.0  cost 2560 regs 184  p1 64.84 (+0.01 [-0.04,+0.02]) med 69.97 min 63.62 loss 0.16 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.4  slope.8  cost 2576 regs 120  p1 65.01 (+0.18 [-0.06,+0.48]) med 70.06 min 63.54 loss 1.50 sndr 52.631 pass 1000/1000 
+10b after G+O            yc.5  slope.9  cost 2672 regs 128  p1 64.87 (+0.04 [-0.07,+0.33]) med 70.00 min 63.54 loss 1.17 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.6  slope.10 cost 2768 regs 136  p1 64.91 (+0.08 [-0.11,+0.34]) med 70.00 min 63.55 loss 0.40 sndr 52.633 pass 1000/1000 
+10b after G+O            yc.8  slope.12 cost 2960 regs 152  p1 64.83 (+0.01 [-0.03,+0.13]) med 69.98 min 63.57 loss 0.14 sndr 52.634 pass 1000/1000 
+10b after G+O            yc.10 slope.14 cost 3152 regs 168  p1 64.83 (+0.00 [-0.01,+0.05]) med 69.97 min 63.58 loss 0.09 sndr 52.632 pass 1000/1000 
+10b after G+O            yc.12 slope.16 cost 3344 regs 184  p1 64.83 (+0.00 [-0.00,+0.00]) med 69.97 min 63.57 loss 0.07 sndr 52.633 pass 1000/1000 
+10b end only             yc.14 slope.18 cost 3436 regs 200  p1 64.83 (+0.00 [+0.00,+0.00]) med 69.97 min 63.56 loss 0.00 sndr 52.633 pass 1000/1000 
+check 12b: p1 66.19077, monte_carlo.py 66.19077
+check 10b: p1 65.25158, monte_carlo.py 65.25159
+[rounding_pareto] 59.4 s

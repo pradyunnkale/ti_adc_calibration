@@ -130,6 +130,18 @@ def test_batched_correction_equals_single_records():
         assert np.array_equal(batch[t], np.stack([correct(v, regs, REC) for v in y[t]]))
 
 
+@pytest.mark.parametrize("dtype", [np.int16, np.int32])
+@pytest.mark.parametrize("folded", [False, True])
+def test_register_dtype_does_not_change_the_result(dtype, folded):
+    """D_i << (gain_frac - offset_frac) needs more than 16 bits above 2 LSB."""
+    fmt = replace(REC, folded=folded)
+    regs = quantise_parameters(G, O, S, np.array(INTS) / 2 ** REC.fir_frac, fmt, fir_ints=INTS)
+    narrow = {name: r.astype(dtype) for name, r in regs.items()}
+    assert all(np.array_equal(narrow[name], r) for name, r in regs.items())   # values fit the dtype
+    y = np.random.default_rng(3).integers(-450, 450, 256)
+    assert np.array_equal(correct(y, narrow, fmt), correct(y, regs, fmt))
+
+
 def test_buffer_and_cost_counts():
     assert sample_buffer(2) == {"window_samples": 8, "lookahead_clocks": 1, "delay_samples": 6}
     assert sample_buffer(4)["delay_samples"] == 8 and sample_buffer(5)["delay_samples"] == 13

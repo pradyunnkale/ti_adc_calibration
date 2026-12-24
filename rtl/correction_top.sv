@@ -1,0 +1,54 @@
+module correction_top (
+	input logic clk,
+	input logic n_rst,
+	input logic valid_in,
+	input logic signed [9:0] adc_in[4],
+	input logic signed [11:0] gain_delta[4],
+	input logic signed [9:0] offset_coeff[4],
+	input logic signed [11:0] skew_coeff[4],
+	output logic signed [11:0] corrected_out[4],
+	output logic valid_out
+);
+
+	logic signed [13:0] yc[4];
+	logic signed [13:0] window[12];
+
+	sample_buffer BUFFER (
+		.clk(clk),
+		.n_rst(n_rst),
+		.valid_in(valid_in),
+		.corrected_in(yc),
+		.window(window),
+		.window_valid(valid_out)
+	);
+
+	generate
+		for (genvar i = 0; i < 4; i++) begin : gen_lane
+		
+			logic signed [13:0] center;
+			logic signed [11:0] derivative;
+
+			gain_offset GO (
+				.adc_in(adc_in[i]),
+				.gain_delta(gain_delta[i]),
+				.offset_coeff(offset_coeff[i]),
+				.corrected_out(yc[i])
+			);
+
+			fir_differentiator FIR (
+				.samples(window[i:i+8]),
+				.derivative(derivative),
+				.center(center)
+			);
+
+			timing_correction TC (
+				.center(center),
+				.derivative(derivative),
+				.skew_coeff(skew_coeff[i]),
+				.corrected_out(corrected_out[i])
+			);
+
+		end
+	endgenerate
+
+endmodule

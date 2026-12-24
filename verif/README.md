@@ -1,0 +1,56 @@
+# RTL verification
+
+cocotb 2.x and Verilator environment for `rtl/`. Results and findings are in
+[docs/rtl_verification_report.md](../docs/rtl_verification_report.md).
+
+## Setup
+
+    ../.venv/bin/pip install -r requirements.txt
+    nix --extra-experimental-features 'nix-command flakes' build nixpkgs#verilator \
+        -o ~/.local/share/ti-adc-tools/verilator
+
+cocotb 2.x needs Verilator 5.036 or newer. The Makefile uses the Nix link above if it exists and
+otherwise the `verilator` on PATH (`VERILATOR_BIN_DIR=/dir/bin` overrides both). Tested with cocotb 2.1.0,
+Verilator 5.054, Python 3.14.
+
+## Run (from `verif/`)
+
+| Command | What it does | Time, 8 jobs |
+|---|---|---|
+| `make gain_offset` (or `sample_buffer`, `fir_differentiator`, `timing_correction`, `correction_top`) | One suite | seconds |
+| `make quick` | All suites, 1 seed, 8 Monte Carlo ADCs, 10 tones | about 15 s with compilation |
+| `make full` | All suites, 8 seeds x 20000, 1000 ADCs, 49 tones | about 1 min |
+| `make sfdr` | Frequency sweep and Monte Carlo only | under 1 min |
+| `make coverage` | Functional and structural coverage | about 20 s |
+| `make faults` | Fault injection on copies of the RTL | about 1 min |
+| `make waves TEST=correction_top CASE=directed_fir_impulse_response` | VCD for GTKWave or Surfer | seconds |
+| `make lint`, `make clean` | | |
+
+Options: `SEEDS=1,2,3 LENGTH=20000 TRIALS=100 JOBS=4`. To reproduce a failure, use the printed suite and
+seed with the same `LENGTH`, for example `make correction_top SEEDS=5 LENGTH=20000`. Logs are in
+`build/runs/<run>/<suite>-seed<n>/sim.log`. Any failing test, crash or missing result gives a nonzero exit.
+
+## Structure
+
+| File | Role |
+|---|---|
+| `tb/contract.py` | Port ranges, latency and rounding points of the RTL, as literal numbers |
+| `tb/golden.py` | Adapter to `model/fixed_point.py`; the only place that converts C to `gain_delta` |
+| `tb/reference.py` | Second, independent integer reference; does not import the model |
+| `tb/stimulus.py` | Constrained-random values, and `Trace`: one row of pin values per clock |
+| `tb/scoreboard.py` | Predicts (cycle, word, channel, value) and checks every cycle |
+| `tb/stream.py` | Clocked driver and monitor |
+| `tb/coverage.py` | Declared bins, sampled only after a check has passed |
+| `tests/` | One test module per RTL module, plus `test_sfdr.py` |
+| `faults.py`, `run.py` | Fault list; build, parallel runs and reports |
+
+## Extending it
+
+- **Pipeline stage after the window:** change the default of `EXTRA_PIPELINE` in `tb/contract.py`. Check
+  `SKEW_CYCLE_OFFSET` too: it states which cycle's `skew_coeff` a word uses, and depends on where the register goes.
+  `make faults` proves the setting on a copy of the RTL with one extra output register.
+- **Pipeline stage before the window** (for example inside `gain_offset`): the same latency setting applies, but the
+  module bench needs a clock, and the skew offset must be set to match.
+- **Calibration engine:** add its suite to `SUITES` in `run.py` and its bins to `DECLARED` in `tb/coverage.py`.
+  `model/calibration.py` holds the reference estimators. At top level it would drive the registers that
+  `Trace` drives now, so the predictor and scoreboard can stay.
