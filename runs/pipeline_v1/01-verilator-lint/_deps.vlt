@@ -1,9 +1,0 @@
-`verilator_config
-lint_off -rule DECLFILENAME
-lint_off -rule EOFNEWLINE
-lint_off -rule UNDRIVEN -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/e9318f4a16964e188bd1bb1609817e54.bb.v"
-lint_off -rule UNUSEDSIGNAL -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/e9318f4a16964e188bd1bb1609817e54.bb.v"
-lint_off -rule TIMESCALEMOD -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/e9318f4a16964e188bd1bb1609817e54.bb.v"
-lint_off -rule UNDRIVEN -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/8c13fda0a8504083a9e0c9aa9ec3b15e.bb.v"
-lint_off -rule UNUSEDSIGNAL -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/8c13fda0a8504083a9e0c9aa9ec3b15e.bb.v"
-lint_off -rule TIMESCALEMOD -file "/home/prady/projects/ti-adc-calibration/runs/pipeline_v1/tmp/8c13fda0a8504083a9e0c9aa9ec3b15e.bb.v"

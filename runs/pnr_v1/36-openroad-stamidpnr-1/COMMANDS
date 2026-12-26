@@ -1,1 +1,0 @@
-openroad -exit -threads 16 -no_splash -metrics /home/prady/projects/ti-adc-calibration/runs/pnr_v1/36-openroad-stamidpnr-1/or_metrics_out.json /nix/store/v89gwygkmm1rrb8pn8s5nalpc3by2n3c-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/openroad/sta/corner.tcl

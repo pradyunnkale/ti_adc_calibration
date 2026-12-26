@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 results/characterization_quick/
 verif/build/
+runs/**
+!runs/**/
+!runs/**/summary.rpt
+!runs/**/stat.rpt
+!runs/*/resolved.json

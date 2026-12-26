@@ -3,10 +3,28 @@
 Behavioural model and algorithm characterization for a four-channel, 10-bit, 400 MS/s
 time-interleaved ADC with foreground gain, offset and timing-skew calibration. The correction datapath RTL is in `rtl/`.
 
+## Results
+
+| Item | Result |
+|---|---|
+| SFDR, 1000 random ADCs (simulated) | Median 40.8 dBc before correction, 73.2 dBc after; worst after correction 63.9 dBc (target 60) |
+| RTL verification | Matches the bit-accurate model exactly; 305 of 305 tests pass, 35 of 35 injected faults detected |
+| Multiplier | All 16,777,216 input pairs correct |
+| Setup timing at 100 MHz, **pre-layout** | Worst slack -18.54 ns in the first version, +0.79 ns now |
+| Cell area, **pre-layout** | 93,760 µm² in the first version, 83,898 µm² now (-10.5%) |
+| Setup timing at 100 MHz, **post-layout** | **Not met yet:** worst slack -1.96 ns; all three slow (`ss_100C_1v60`) corners fail, typical and fast corners pass |
+| Hold timing, **post-layout** | Met in all nine corners, worst slack +0.098 ns |
+
+SFDR is for each ADC's worst of 16 tones up to 150 MHz, with 12-bit output. Timing and area use the SKY130 process.
+Sources: [verification report](docs/rtl_verification_report.md),
+[synthesis sweep summary](runs/synth_explore_v8/summary.rpt),
+[post-layout timing](runs/pnr_v1/56-openroad-stapostpnr/summary.rpt). The [project summary](docs/summary.md) has the details.
+
 The results and the recommended RTL specification are in
 [docs/characterization_report.md](docs/characterization_report.md).
 
-The RTL is verified with cocotb and Verilator: see [verif/README.md](verif/README.md) and
+The RTL is verified with cocotb and Verilator. The exhaustive multiplier test is the exception: it is a plain
+SystemVerilog testbench (`verif/tests/multiplier_tb.sv`) run in Verilator, not cocotb. See [verif/README.md](verif/README.md) and
 [docs/rtl_verification_report.md](docs/rtl_verification_report.md).
 
 ## Setup
@@ -53,7 +71,8 @@ Full results go to `results/characterization/`, quick results to `results/charac
     characterization/   experiments and configuration
     tests/              pytest suite for the models
     rtl/                SystemVerilog correction datapath
-    verif/              cocotb testbenches, coverage and fault injection
+    verif/              cocotb testbenches, SystemVerilog multiplier test, coverage and fault injection
+    runs/               timing and area reports from synthesis and layout (other run output is not tracked)
     baseline/           untouched copy of the original source and results, with checksums
     results/            original plots, plus characterization/
 

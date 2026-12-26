@@ -1,9 +1,0 @@
-{
-    "nl": "/home/prady/projects/ti-adc-calibration/runs/synth_explore_v8/1-synthesis-delay-0/correction_top.nl.v",
-    "metrics": {
-        "design__instance__count": 10642,
-        "design__instance__area": 87670.3328,
-        "design__instance_unmapped__count": 0,
-        "synthesis__check_error__count": 0
-    }
-}

@@ -1,4 +1,0 @@
-verilog_defines -DUSE_POWER_PINS
-read_verilog -sv -lib /home/prady/projects/ti-adc-calibration/runs/pnr_v1/tmp/75b95c7b85494de0a43192e677cd8150.bb.v
-blackbox
-write_verilog -noattr -noexpr -nohex -nodec -defparam -blackboxes /home/prady/projects/ti-adc-calibration/runs/pnr_v1/tmp/75b95c7b85494de0a43192e677cd8150.bb.v
