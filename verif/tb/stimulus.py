@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .contract import ADC, EXTRA_PIPELINE, GAIN_DELTA, LOOKAHEAD, OFFSET, OUTPUT_DELAY, SKEW
+from .contract import ADC, GAIN_DELTA, LOOKAHEAD, OFFSET, OUTPUT_DELAY, PIPELINE, SKEW
 
 
 def values(rng, limits, shape):
@@ -84,20 +84,31 @@ def hold_registers(gap, burst):
 
 
 def random_trace(rng, rows):
-    """Bursts of random length, registers constant within a burst."""
-    parts, used = [], 0
+    """Bursts of random length, registers constant within a burst.
+
+    New registers need a reset or a gap long enough to empty the pipeline. Short
+    gaps, which leave words of two bursts in flight, keep the registers.
+    """
+    parts, used, regs = [], 0, None
     while used < rows:
         m = int(rng.choice([1, 2, 3, 4, 5, rng.integers(6, 40), rng.integers(40, 200)],
                            p=[.1, .1, .1, .1, .1, .35, .15]))
-        burst = Trace.constant_registers(waveform(rng, 4 * m), *registers(rng, 4))
+        regs = regs or registers(rng, 4)
+        burst = Trace.constant_registers(waveform(rng, 4 * m), *regs)
         parts.append(burst)
-        kind = rng.random()
-        gap = lambda n, reset=False: hold_registers(idle(rng, int(n) + EXTRA_PIPELINE, reset), burst)
-        if kind < 0.12:                     # reset while the burst is still arriving
+        kind, n = rng.random(), int(rng.choice([1, 2, 3, rng.integers(4, 9)]))
+        reset = kind >= 0.9 and m >= 3      # a short reset between bursts
+        if reset:
+            n = int(rng.integers(1, 3))
+        elif kind < 0.12:                   # reset while the burst is still arriving
             burst.reset[int(rng.integers(m)):] = True
-        if kind < 0.9 or m < 3:             # else a short reset between bursts
-            parts.append(gap(rng.choice([1, 2, 3, rng.integers(4, 9)])))
-        else:
-            parts.append(gap(rng.integers(1, 3), reset=True))
-        used += sum(map(len, parts[-2:]))
+        elif kind < 0.5:                    # drain, then change registers
+            n += PIPELINE
+        parts.append(hold_registers(idle(rng, n, reset), burst))
+        if reset or kind < 0.5:
+            regs = None
+        else:                               # still in use by the next burst
+            for name, v in zip(("gain_delta", "offset", "skew"), regs):
+                getattr(parts[-1], name)[:] = v
+        used += m + n
     return Trace.join(parts)

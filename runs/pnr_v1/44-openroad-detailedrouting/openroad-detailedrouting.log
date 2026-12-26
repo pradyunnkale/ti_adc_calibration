@@ -1,0 +1,1078 @@
++ define_corners nom_tt_025C_1v80
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib line 42, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib line 43, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib line 42, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib line 42, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_tt_tt_025C_1v80_3v30.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_tt_tt_025C_1v80_3v30.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_tt_tt_025C_1v80_3v30.lib line 33, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/slices_stubs.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/slices_stubs.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/slices_stubs.lib line 33, default_fanout_load is 0.0.
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__analog_stubs.lib'…
++ read_liberty -corner nom_tt_025C_1v80 /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__analog_stubs.lib
+[WARNING STA-1171] /home/prady/.ciel/ciel/sky130/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/sky130A/libs.ref/sky130_fd_io/lib/sky130_ef_io__analog_stubs.lib line 43, default_fanout_load is 0.0.
+Reading OpenROAD database at '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/42-openroad-repairantennaspostgrt/1-openroad-grtantennarepair/correction_top.odb'…
++ read_db /home/prady/projects/ti-adc-calibration/runs/pnr_v1/42-openroad-repairantennaspostgrt/1-openroad-grtantennarepair/correction_top.odb
+[WARNING ORD-2056] The following 2 liberty cell(s) do not have LEF masters and will be marked as dont-use:
+  sky130_ef_io__analog_minesd_pad
+  sky130_ef_io__analog_minesd_pad_short
++ read_current_sdc 
+Reading design constraints file at '/nix/store/v89gwygkmm1rrb8pn8s5nalpc3by2n3c-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/base.sdc'…
++ read_sdc /nix/store/v89gwygkmm1rrb8pn8s5nalpc3by2n3c-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/base.sdc
+[INFO] Using clock clk
+[INFO] Setting output delay to: 2.0
+[INFO] Setting input delay to: 2.0
+[INFO] Setting load to: 0.033442
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.15
+[INFO] Setting timing derate to: 5.0%
+%OL_CREATE_REPORT resolved.sdc
+###############################################################################
+# Created by write_sdc
+# Fri Dec 25 04:20:42 2026
+###############################################################################
+current_design correction_top
+###############################################################################
+# Timing Constraints
+###############################################################################
+create_clock -name clk -period 10.0000 [get_ports {clk}]
+set_clock_transition 0.1500 [get_clocks {clk}]
+set_clock_uncertainty 0.2500 clk
+set_propagated_clock [get_clocks {clk}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[0]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[10]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[11]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[12]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[13]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[14]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[15]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[16]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[17]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[18]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[19]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[1]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[20]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[21]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[22]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[23]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[24]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[25]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[26]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[27]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[28]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[29]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[2]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[30]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[31]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[32]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[33]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[34]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[35]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[36]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[37]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[38]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[39]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[3]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[4]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[5]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[6]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[7]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[8]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {adc_in[9]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[0]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[10]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[11]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[12]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[13]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[14]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[15]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[16]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[17]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[18]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[19]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[1]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[20]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[21]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[22]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[23]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[24]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[25]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[26]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[27]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[28]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[29]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[2]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[30]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[31]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[32]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[33]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[34]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[35]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[36]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[37]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[38]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[39]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[3]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[40]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[41]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[42]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[43]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[44]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[45]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[46]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[47]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[4]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[5]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[6]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[7]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[8]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {gain_delta[9]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {n_rst}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[0]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[10]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[11]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[12]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[13]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[14]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[15]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[16]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[17]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[18]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[19]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[1]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[20]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[21]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[22]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[23]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[24]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[25]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[26]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[27]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[28]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[29]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[2]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[30]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[31]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[32]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[33]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[34]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[35]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[36]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[37]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[38]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[39]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[3]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[4]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[5]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[6]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[7]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[8]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {offset_coeff[9]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[0]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[10]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[11]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[12]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[13]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[14]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[15]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[16]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[17]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[18]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[19]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[1]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[20]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[21]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[22]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[23]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[24]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[25]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[26]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[27]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[28]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[29]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[2]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[30]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[31]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[32]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[33]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[34]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[35]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[36]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[37]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[38]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[39]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[3]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[40]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[41]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[42]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[43]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[44]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[45]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[46]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[47]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[4]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[5]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[6]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[7]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[8]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {skew_coeff[9]}]
+set_input_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {valid_in}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[0]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[10]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[11]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[12]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[13]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[14]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[15]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[16]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[17]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[18]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[19]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[1]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[20]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[21]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[22]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[23]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[24]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[25]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[26]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[27]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[28]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[29]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[2]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[30]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[31]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[32]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[33]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[34]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[35]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[36]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[37]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[38]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[39]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[3]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[40]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[41]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[42]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[43]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[44]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[45]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[46]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[47]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[4]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[5]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[6]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[7]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[8]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {corrected_out[9]}]
+set_output_delay 2.0000 -clock [get_clocks {clk}] -add_delay [get_ports {valid_out}]
+###############################################################################
+# Environment
+###############################################################################
+set_load -pin_load 0.0334 [get_ports {valid_out}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[47]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[46]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[45]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[44]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[43]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[42]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[41]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[40]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[39]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[38]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[37]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[36]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[35]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[34]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[33]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[32]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[31]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[30]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[29]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[28]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[27]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[26]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[25]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[24]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[23]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[22]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[21]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[20]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[19]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[18]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[17]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[16]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[15]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[14]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[13]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[12]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[11]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[10]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[9]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[8]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[7]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[6]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[5]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[4]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[3]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[2]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[1]}]
+set_load -pin_load 0.0334 [get_ports {corrected_out[0]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__clkinv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {clk}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {n_rst}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {valid_in}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[39]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[38]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[37]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[36]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[35]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[34]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[33]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[32]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[31]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[30]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[29]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[28]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[27]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[26]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[25]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[24]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[23]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[22]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[21]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[20]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[19]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[18]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[17]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[16]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[15]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[14]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[13]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[12]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[11]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[10]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[9]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[8]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[7]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[6]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[5]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[4]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[3]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[2]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[1]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {adc_in[0]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[47]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[46]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[45]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[44]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[43]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[42]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[41]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[40]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[39]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[38]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[37]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[36]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[35]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[34]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[33]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[32]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[31]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[30]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[29]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[28]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[27]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[26]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[25]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[24]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[23]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[22]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[21]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[20]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[19]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[18]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[17]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[16]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[15]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[14]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[13]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[12]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[11]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[10]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[9]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[8]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[7]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[6]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[5]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[4]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[3]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[2]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[1]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {gain_delta[0]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[39]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[38]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[37]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[36]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[35]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[34]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[33]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[32]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[31]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[30]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[29]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[28]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[27]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[26]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[25]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[24]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[23]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[22]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[21]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[20]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[19]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[18]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[17]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[16]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[15]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[14]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[13]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[12]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[11]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[10]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[9]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[8]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[7]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[6]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[5]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[4]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[3]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[2]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[1]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {offset_coeff[0]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[47]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[46]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[45]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[44]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[43]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[42]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[41]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[40]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[39]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[38]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[37]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[36]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[35]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[34]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[33]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[32]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[31]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[30]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[29]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[28]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[27]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[26]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[25]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[24]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[23]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[22]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[21]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[20]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[19]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[18]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[17]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[16]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[15]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[14]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[13]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[12]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[11]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[10]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[9]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[8]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[7]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[6]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[5]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[4]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[3]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[2]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[1]}]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin {Y} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {skew_coeff[0]}]
+set_timing_derate -early 0.9500
+set_timing_derate -late 1.0500
+###############################################################################
+# Design Rules
+###############################################################################
+set_max_transition 0.7500 [current_design]
+set_max_capacitance 0.2000 [current_design]
+set_max_fanout 10.0000 [current_design]
+%OL_END_REPORT
++ set_routing_layers -signal met1-met5 -clock met1-met5
++ detailed_route -droute_end_iter 64 -or_seed -1 -verbose 1 -output_drc /home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/drt-run-0/correction_top.drc
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     484
+Number of vias:       29
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   correction_top
+Die area:                 ( 0 0 ) ( 420670 431390 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     17006
+Number of terminals:      230
+Number of snets:          2
+Number of nets:           14515
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 263.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete licon.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] licon shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 278958.
+[INFO DRT-0033] mcon shape region query size = 165939.
+[INFO DRT-0033] met1 shape region query size = 43241.
+[INFO DRT-0033] via shape region query size = 2265.
+[INFO DRT-0033] met2 shape region query size = 1476.
+[INFO DRT-0033] via2 shape region query size = 1812.
+[INFO DRT-0033] met3 shape region query size = 1470.
+[INFO DRT-0033] via3 shape region query size = 1812.
+[INFO DRT-0033] met4 shape region query size = 483.
+[INFO DRT-0033] via4 shape region query size = 18.
+[INFO DRT-0033] met5 shape region query size = 30.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0078]   Complete 1947 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0081]   Complete 263 unique inst patterns.
+[INFO DRT-0084]   Complete 7856 groups.
+#scanned instances     = 17006
+#unique  instances     = 263
+#stdCellGenAp          = 7443
+#stdCellValidPlanarAp  = 48
+#stdCellValidViaAp     = 5569
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 43658
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:11:56, elapsed time = 00:00:50, memory = 238.64 (MB), peak = 236.84 (MB)
+
+[INFO DRT-0157] Number of guides:     79478
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 60 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 62 STEP 6900 ;
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete licon.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete licon (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] licon guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 31363.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 23179.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 10377.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 506.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 171.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 5.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:00, memory = 267.45 (MB), peak = 265.84 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 41911 vertical wires in 2 frboxes and 23690 horizontal wires in 2 frboxes.
+[INFO DRT-0186] Done with 3122 vertical wires in 2 frboxes and 6695 horizontal wires in 2 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:09, elapsed time = 00:00:02, memory = 361.13 (MB), peak = 359.43 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 361.18 (MB), peak = 359.57 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:04, memory = 1149.35 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:09, memory = 1098.52 (MB).
+    Completing 30% with 0 violations.
+    elapsed time = 00:00:12, memory = 812.18 (MB).
+    Completing 40% with 1117 violations.
+    elapsed time = 00:00:21, memory = 1376.08 (MB).
+    Completing 50% with 1117 violations.
+    elapsed time = 00:00:24, memory = 1098.65 (MB).
+    Completing 60% with 2170 violations.
+    elapsed time = 00:00:31, memory = 1525.93 (MB).
+    Completing 70% with 2170 violations.
+    elapsed time = 00:00:38, memory = 1362.52 (MB).
+    Completing 80% with 2170 violations.
+    elapsed time = 00:00:41, memory = 1067.41 (MB).
+    Completing 90% with 3356 violations.
+    elapsed time = 00:00:46, memory = 1448.20 (MB).
+    Completing 100% with 4632 violations.
+    elapsed time = 00:00:50, memory = 1110.38 (MB).
+[INFO DRT-0199]   Number of violations = 5052.
+Viol/Layer         li1   mcon   met1    via   met2   met3
+Cut Spacing          0     20      0      0      0      0
+Metal Spacing        0      0   1093      0    139     20
+Min Hole             0      0      2      0      0      0
+Recheck              2      0    304      0    114      0
+Short                0      0   3197      1    158      2
+[INFO DRT-0267] cpu time = 00:09:26, elapsed time = 00:00:50, memory = 1391.95 (MB), peak = 1710.22 (MB)
+Total wire length = 253010 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 120252 um.
+Total wire length on LAYER met2 = 115861 um.
+Total wire length on LAYER met3 = 7450 um.
+Total wire length on LAYER met4 = 9378 um.
+Total wire length on LAYER met5 = 67 um.
+Total number of vias = 83857.
+Up-via summary (total 83857):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44134
+           met1    38533
+           met2      868
+           met3      312
+           met4       10
+------------------------
+               83857
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 5052 violations.
+    elapsed time = 00:00:02, memory = 1828.77 (MB).
+    Completing 20% with 5052 violations.
+    elapsed time = 00:00:05, memory = 1778.52 (MB).
+    Completing 30% with 4628 violations.
+    elapsed time = 00:00:10, memory = 1500.05 (MB).
+    Completing 40% with 4628 violations.
+    elapsed time = 00:00:12, memory = 1954.64 (MB).
+    Completing 50% with 4628 violations.
+    elapsed time = 00:00:14, memory = 1631.16 (MB).
+    Completing 60% with 4350 violations.
+    elapsed time = 00:00:22, memory = 1964.52 (MB).
+    Completing 70% with 4350 violations.
+    elapsed time = 00:00:26, memory = 1787.24 (MB).
+    Completing 80% with 4014 violations.
+    elapsed time = 00:00:30, memory = 1560.19 (MB).
+    Completing 90% with 4014 violations.
+    elapsed time = 00:00:34, memory = 1844.62 (MB).
+    Completing 100% with 3423 violations.
+    elapsed time = 00:00:38, memory = 1480.71 (MB).
+[INFO DRT-0199]   Number of violations = 3423.
+Viol/Layer        mcon   met1   met2   met3
+Cut Spacing         12      0      0      0
+Metal Spacing        0    797     40     11
+Min Hole             0      1      0      0
+Short                0   2507     55      0
+[INFO DRT-0267] cpu time = 00:06:16, elapsed time = 00:00:38, memory = 1483.71 (MB), peak = 2060.73 (MB)
+Total wire length = 251101 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 118777 um.
+Total wire length on LAYER met2 = 115188 um.
+Total wire length on LAYER met3 = 7681 um.
+Total wire length on LAYER met4 = 9397 um.
+Total wire length on LAYER met5 = 56 um.
+Total number of vias = 83437.
+Up-via summary (total 83437):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44103
+           met1    38117
+           met2      899
+           met3      310
+           met4        8
+------------------------
+               83437
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 3423 violations.
+    elapsed time = 00:00:02, memory = 2018.46 (MB).
+    Completing 20% with 3423 violations.
+    elapsed time = 00:00:05, memory = 1657.44 (MB).
+    Completing 30% with 3426 violations.
+    elapsed time = 00:00:09, memory = 1981.10 (MB).
+    Completing 40% with 3426 violations.
+    elapsed time = 00:00:14, memory = 1869.72 (MB).
+    Completing 50% with 3426 violations.
+    elapsed time = 00:00:20, memory = 1487.52 (MB).
+    Completing 60% with 3555 violations.
+    elapsed time = 00:00:24, memory = 2039.89 (MB).
+    Completing 70% with 3555 violations.
+    elapsed time = 00:00:27, memory = 1727.12 (MB).
+    Completing 80% with 3563 violations.
+    elapsed time = 00:00:31, memory = 1795.39 (MB).
+    Completing 90% with 3563 violations.
+    elapsed time = 00:00:38, memory = 1848.86 (MB).
+    Completing 100% with 3616 violations.
+    elapsed time = 00:00:43, memory = 1497.36 (MB).
+[INFO DRT-0199]   Number of violations = 3622.
+Viol/Layer        mcon   met1   met2   met3
+Cut Spacing         12      0      0      0
+Metal Spacing        0    828     40      1
+Recheck              0      6      0      0
+Short                0   2685     50      0
+[INFO DRT-0267] cpu time = 00:06:53, elapsed time = 00:00:44, memory = 1500.36 (MB), peak = 2104.44 (MB)
+Total wire length = 250840 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 118920 um.
+Total wire length on LAYER met2 = 114858 um.
+Total wire length on LAYER met3 = 7579 um.
+Total wire length on LAYER met4 = 9414 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 83205.
+Up-via summary (total 83205):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44089
+           met1    37966
+           met2      831
+           met3      309
+           met4       10
+------------------------
+               83205
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 3622 violations.
+    elapsed time = 00:00:00, memory = 1825.39 (MB).
+    Completing 20% with 3622 violations.
+    elapsed time = 00:00:04, memory = 1854.47 (MB).
+    Completing 30% with 3622 violations.
+    elapsed time = 00:00:07, memory = 1560.54 (MB).
+    Completing 40% with 2907 violations.
+    elapsed time = 00:00:10, memory = 1959.47 (MB).
+    Completing 50% with 2907 violations.
+    elapsed time = 00:00:13, memory = 1745.36 (MB).
+    Completing 60% with 2093 violations.
+    elapsed time = 00:00:15, memory = 2076.88 (MB).
+    Completing 70% with 2093 violations.
+    elapsed time = 00:00:18, memory = 1854.78 (MB).
+    Completing 80% with 2093 violations.
+    elapsed time = 00:00:27, memory = 1583.71 (MB).
+    Completing 90% with 1194 violations.
+    elapsed time = 00:00:30, memory = 1942.39 (MB).
+    Completing 100% with 517 violations.
+    elapsed time = 00:00:43, memory = 1584.00 (MB).
+[INFO DRT-0199]   Number of violations = 517.
+Viol/Layer        mcon   met1    via   met2
+Cut Spacing          1      0      1      0
+Metal Spacing        0    151      0     15
+Short                0    326      0     23
+[INFO DRT-0267] cpu time = 00:04:42, elapsed time = 00:00:43, memory = 1584.00 (MB), peak = 2168.82 (MB)
+Total wire length = 251043 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112753 um.
+Total wire length on LAYER met2 = 115529 um.
+Total wire length on LAYER met3 = 13238 um.
+Total wire length on LAYER met4 = 9453 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85013.
+Up-via summary (total 85013):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44091
+           met1    38756
+           met2     1832
+           met3      324
+           met4       10
+------------------------
+               85013
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 517 violations.
+    elapsed time = 00:00:00, memory = 1584.00 (MB).
+    Completing 20% with 517 violations.
+    elapsed time = 00:00:00, memory = 1584.00 (MB).
+    Completing 30% with 517 violations.
+    elapsed time = 00:00:02, memory = 1584.00 (MB).
+    Completing 40% with 449 violations.
+    elapsed time = 00:00:02, memory = 1584.00 (MB).
+    Completing 50% with 449 violations.
+    elapsed time = 00:00:02, memory = 1664.26 (MB).
+    Completing 60% with 373 violations.
+    elapsed time = 00:00:04, memory = 1585.21 (MB).
+    Completing 70% with 373 violations.
+    elapsed time = 00:00:04, memory = 1819.01 (MB).
+    Completing 80% with 373 violations.
+    elapsed time = 00:00:08, memory = 1587.22 (MB).
+    Completing 90% with 269 violations.
+    elapsed time = 00:00:08, memory = 1866.06 (MB).
+    Completing 100% with 52 violations.
+    elapsed time = 00:00:10, memory = 1589.20 (MB).
+[INFO DRT-0199]   Number of violations = 52.
+Viol/Layer        met1   met2
+Metal Spacing        8     10
+Short               28      6
+[INFO DRT-0267] cpu time = 00:00:53, elapsed time = 00:00:10, memory = 1589.20 (MB), peak = 2168.82 (MB)
+Total wire length = 251016 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112598 um.
+Total wire length on LAYER met2 = 115497 um.
+Total wire length on LAYER met3 = 13353 um.
+Total wire length on LAYER met4 = 9499 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85007.
+Up-via summary (total 85007):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44090
+           met1    38743
+           met2     1836
+           met3      328
+           met4       10
+------------------------
+               85007
+
+
+[INFO DRT-0195] Start 5th guides tiles iteration.
+    Completing 10% with 52 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 20% with 52 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 30% with 52 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 40% with 52 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 50% with 52 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 60% with 26 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 70% with 26 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 80% with 26 violations.
+    elapsed time = 00:00:01, memory = 1589.20 (MB).
+    Completing 100% with 20 violations.
+    elapsed time = 00:00:01, memory = 1589.20 (MB).
+[INFO DRT-0199]   Number of violations = 20.
+Viol/Layer        met1   met2
+Metal Spacing        1      2
+Short               11      6
+[INFO DRT-0267] cpu time = 00:00:09, elapsed time = 00:00:01, memory = 1589.20 (MB), peak = 2168.82 (MB)
+Total wire length = 251018 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112591 um.
+Total wire length on LAYER met2 = 115500 um.
+Total wire length on LAYER met3 = 13361 um.
+Total wire length on LAYER met4 = 9496 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85014.
+Up-via summary (total 85014):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44091
+           met1    38747
+           met2     1838
+           met3      328
+           met4       10
+------------------------
+               85014
+
+
+[INFO DRT-0195] Start 6th guides tiles iteration.
+    Completing 50% with 20 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+    Completing 100% with 20 violations.
+    elapsed time = 00:00:00, memory = 1589.20 (MB).
+[INFO DRT-0199]   Number of violations = 20.
+Viol/Layer        met1   met2
+Metal Spacing        1      2
+Short               11      6
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:00, memory = 1589.20 (MB), peak = 2168.82 (MB)
+Total wire length = 251018 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112591 um.
+Total wire length on LAYER met2 = 115500 um.
+Total wire length on LAYER met3 = 13361 um.
+Total wire length on LAYER met4 = 9496 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85014.
+Up-via summary (total 85014):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44091
+           met1    38747
+           met2     1838
+           met3      328
+           met4       10
+------------------------
+               85014
+
+
+[INFO DRT-0195] Start 7th stubborn tiles iteration.
+    Completing 10% with 20 violations.
+    elapsed time = 00:00:02, memory = 2299.54 (MB).
+    Completing 20% with 20 violations.
+    elapsed time = 00:00:02, memory = 2301.00 (MB).
+    Completing 30% with 20 violations.
+    elapsed time = 00:00:03, memory = 2308.09 (MB).
+    Completing 40% with 20 violations.
+    elapsed time = 00:00:03, memory = 2361.76 (MB).
+    Completing 50% with 20 violations.
+    elapsed time = 00:00:04, memory = 2374.27 (MB).
+    Completing 60% with 20 violations.
+    elapsed time = 00:00:05, memory = 2403.27 (MB).
+    Completing 70% with 20 violations.
+    elapsed time = 00:00:06, memory = 2401.73 (MB).
+    Completing 80% with 20 violations.
+    elapsed time = 00:00:08, memory = 2451.11 (MB).
+    Completing 90% with 20 violations.
+    elapsed time = 00:00:11, memory = 2139.34 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:14, memory = 1858.34 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:02:39, elapsed time = 00:00:14, memory = 1858.34 (MB), peak = 2537.74 (MB)
+Total wire length = 251010 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112589 um.
+Total wire length on LAYER met2 = 115495 um.
+Total wire length on LAYER met3 = 13362 um.
+Total wire length on LAYER met4 = 9496 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85013.
+Up-via summary (total 85013):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44091
+           met1    38746
+           met2     1838
+           met3      328
+           met4       10
+------------------------
+               85013
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 251010 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 112589 um.
+Total wire length on LAYER met2 = 115495 um.
+Total wire length on LAYER met3 = 13362 um.
+Total wire length on LAYER met4 = 9496 um.
+Total wire length on LAYER met5 = 68 um.
+Total number of vias = 85013.
+Up-via summary (total 85013):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    44091
+           met1    38746
+           met2     1838
+           met3      328
+           met4       10
+------------------------
+               85013
+
+
+[INFO DRT-0267] cpu time = 00:31:10, elapsed time = 00:03:24, memory = 1858.53 (MB), peak = 2537.74 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 257.82s
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               300    1126.08
+  Tap cell                               2356    2947.83
+  Antenna cell                              2       5.00
+  Buffer                                  282    1082.29
+  Clock buffer                            133    3273.14
+  Timing Repair Buffer                   1011    8287.95
+  Inverter                               1721    6469.96
+  Clock inverter                            2      12.51
+  Sequential cell                        1045   20992.63
+  Multi-Input combinational cell        10154   55628.35
+  Total                                 17006   99825.74
+Writing OpenROAD database to '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/correction_top.odb'…
+Writing netlist to '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/correction_top.nl.v'…
+Writing powered netlist to '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/correction_top.pnl.v'…
+Writing layout to '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/correction_top.def'…
+Writing timing constraints to '/home/prady/projects/ti-adc-calibration/runs/pnr_v1/44-openroad-detailedrouting/correction_top.sdc'…

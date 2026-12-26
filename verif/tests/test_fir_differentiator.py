@@ -17,7 +17,8 @@ async def apply(dut, windows, slopes):
     w = np.asarray(windows, dtype=np.int64).reshape(-1, 9)
     pins = [dut.samples[i] for i in range(9)]
     want = tuples(np.broadcast_to(slopes, len(w)), w[:, 4])
-    await compare(dut, pins, [dut.derivative, dut.center], zip(tuples(*w.T), want, strict=True))
+    await compare(dut, pins, [dut.derivative, dut.center], zip(tuples(*w.T), want, strict=True),
+                  contract.FIR_DELAY)
     sample_fir(w)
 
 

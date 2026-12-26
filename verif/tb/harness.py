@@ -1,4 +1,4 @@
-"""Test decorator and helper for combinational modules."""
+"""Test decorator and helper for the pipelined arithmetic modules."""
 import functools
 
 import cocotb
@@ -18,24 +18,32 @@ def verify(suite, **options):
     return wrap
 
 
-async def compare(dut, inputs, outputs, vectors, limit=8):
-    """Apply (input tuple, expected tuple) pairs and require exact equality.
+async def compare(dut, inputs, outputs, vectors, delay, limit=8):
+    """Apply (input tuple, expected tuple) pairs, one per clock, and require exact equality.
 
-    inputs and outputs are lists of signal handles.
+    inputs and outputs are lists of signal handles; delay is the number of registers
+    between them. Inputs change just after the rising edge and outputs are read at
+    the falling edge, so vector n is due exactly `delay` clocks after it was applied.
     """
-    errors = count = 0
-    for given, want in vectors:
-        for pin, v in zip(inputs, given):
-            pin.value = v
+    vectors = list(vectors)
+    assert vectors, "no vectors were applied"
+    errors = 0
+    for n in range(len(vectors) + delay):
+        dut.clk.value = 1
         await Timer(1, "ns")
-        got = tuple(p.value.to_signed() for p in outputs)
-        count += 1
-        if got != want:
-            errors += 1
-            if errors <= limit:
-                dut._log.error(f"inputs {given}: got {got}, expected {want}")
-    assert count > 0, "no vectors were applied"
-    assert errors == 0, f"{errors} of {count} vectors wrong"
+        for pin, v in zip(inputs, vectors[n % len(vectors)][0]):   # other data follows the last vector
+            pin.value = v
+        await Timer(4, "ns")
+        dut.clk.value = 0
+        if n >= delay:
+            given, want = vectors[n - delay]
+            got = tuple(p.value.to_signed() for p in outputs)
+            if got != want:
+                errors += 1
+                if errors <= limit:
+                    dut._log.error(f"inputs {given}: got {got}, expected {want}")
+        await Timer(5, "ns")
+    assert errors == 0, f"{errors} of {len(vectors)} vectors wrong"
 
 
 def tuples(*arrays):

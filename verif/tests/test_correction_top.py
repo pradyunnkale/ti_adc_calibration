@@ -97,7 +97,7 @@ async def directed_valid_and_burst_lengths(dut):
 
 @verify(SUITE)
 async def directed_latency_in_clock_edges(dut):
-    """Counted on the pins: a word appears just after the edge that captures the NEXT word."""
+    """Counted on the pins: one edge for the word, one for the NEXT word, then the pipeline."""
     ports = await start(dut)
     neutral = [0] * 12
     marker = [11, 22, 33, 44]
@@ -107,14 +107,13 @@ async def directed_latency_in_clock_edges(dut):
     await RisingEdge(dut.clk)
     ports.drive([1, 1, *marker, *neutral])
     edges = 0
-    while edges < 10:
+    while edges < 20:
         await RisingEdge(dut.clk)
         edges += 1
         ports.drive([1, 1, 0, 0, 0, 0, *neutral])
         await Timer(1, "ns")
         if dut.valid_out.value == 1:
             break
-    # edge 1 captures the marker, edge 2 captures the word after it
     assert edges == contract.OUTPUT_DELAY, f"latency is {edges} edges"
     assert ports.sample() == (True, (44, 88, 132, 176))
 
@@ -123,7 +122,7 @@ async def directed_latency_in_clock_edges(dut):
 async def directed_reset(dut):
     """Asynchronous, and nothing captured before reset reaches the output after it."""
     ports = await start(dut)
-    for _ in range(4 + contract.EXTRA_PIPELINE):
+    for _ in range(4 + contract.PIPELINE):
         ports.drive([1, 1, *[500] * 4, *[0] * 12])
         await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)

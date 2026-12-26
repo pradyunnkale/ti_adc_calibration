@@ -39,8 +39,8 @@ async def records(dut, ports, raw, est):
         words.append(at + 2 + np.arange(len(w)))
         at += len(t)
     words = np.concatenate(words)
-    traces.append(Trace.constant_registers(np.zeros((1 + contract.EXTRA_PIPELINE, 4)), *ports_regs,
-                                           valid=[False] * (1 + contract.EXTRA_PIPELINE)))
+    traces.append(Trace.constant_registers(np.zeros((1 + contract.PIPELINE, 4)), *ports_regs,
+                                           valid=[False] * (1 + contract.PIPELINE)))
     board = await play(dut, ports, Trace.join(traces), Expected(words + contract.OUTPUT_DELAY, words, want.reshape(-1, 4)))
     board.finish()
     return np.array(board.outputs, dtype=float).reshape(raw.shape) / 2 ** golden.FMT.out_frac

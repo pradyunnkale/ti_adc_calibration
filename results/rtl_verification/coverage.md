@@ -39,8 +39,8 @@ Seeds [1, 2, 3, 4], length 8000. Only stimulus that passed its check is counted.
 
 | Bench | Line | Branch | Expression | Toggle |
 |---|---|---|---|---|
-| gain_offset | 1/1 | - | - | 290/336 |
-| sample_buffer | 4/4 | - | 4/4 | 462/462 |
-| fir_differentiator | 1/1 | - | - | 636/638 |
-| timing_correction | 4/4 | - | - | 282/282 |
-| correction_top | 10/10 | - | 4/4 | 2782/2830 |
+| gain_offset | 4/4 | - | 632/636 | 2670/3224 |
+| sample_buffer | 5/5 | - | 4/4 | 462/462 |
+| fir_differentiator | 2/2 | - | - | 690/692 |
+| timing_correction | 9/9 | - | 633/636 | 2642/3148 |
+| correction_top | 19/19 | 2/2 | 639/642 | 5338/5892 |

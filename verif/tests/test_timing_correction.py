@@ -16,7 +16,8 @@ SUITE = "timing_correction"
 async def apply(dut, c, d, k, want):
     c, d, k, want = np.broadcast_arrays(*(np.asarray(v, dtype=np.int64) for v in (c, d, k, want)))
     pins = [dut.center, dut.derivative, dut.skew_coeff]
-    await compare(dut, pins, [dut.corrected_out], [(v[:3], v[3:]) for v in tuples(c, d, k, want)])
+    await compare(dut, pins, [dut.corrected_out], [(v[:3], v[3:]) for v in tuples(c, d, k, want)],
+                  contract.TIMING_DELAY)
     sample_timing(c, d, k)
 
 

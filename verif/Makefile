@@ -10,7 +10,15 @@ OPTIONS := $(if $(SEEDS),--seeds $(SEEDS)) $(if $(LENGTH),--length $(LENGTH)) \
            $(if $(TRIALS),--trials $(TRIALS)) $(if $(JOBS),--jobs $(JOBS))
 TEST    ?= correction_top
 
-.PHONY: help lint $(MODULES) modules quick full sfdr faults coverage waves clean
+# exhaustive multiplier test
+MULT    ?= booth_multiplier
+A_W     ?= 12
+B_W     ?= 12
+LATENCY ?= 1
+MULT_SRC ?= $(wildcard ../rtl/*.sv)
+MULT_DIR := build/multiplier/$(MULT)-$(A_W)x$(B_W)-$(LATENCY)
+
+.PHONY: help lint $(MODULES) modules quick full sfdr faults coverage waves clean multiplier
 help:
 	@echo "make <module>    one of: $(MODULES)"
 	@echo "make quick       all suites, 1 seed, 8 Monte Carlo ADCs, 10 tones"
@@ -19,6 +27,7 @@ help:
 	@echo "make coverage    functional and structural coverage report"
 	@echo "make faults      fault injection on copies of the RTL"
 	@echo "make waves       VCD of TEST=$(TEST) (optional CASE=<test name>)"
+	@echo "make multiplier  every input pair against *; MULT=module A_W=12 B_W=12 LATENCY=1"
 	@echo "make lint | clean"
 	@echo "options: SEEDS=1,2 LENGTH=n TRIALS=n JOBS=n"
 
@@ -29,6 +38,14 @@ modules: $(MODULES)
 
 waves:
 	$(PYTHON) run.py $(TEST) --waves $(if $(CASE),--testcase $(CASE)) $(or $(OPTIONS),--length 200)
+
+multiplier:
+	@mkdir -p $(MULT_DIR)
+	verilator --binary --timing -O3 -CFLAGS -O2 --x-initial unique --x-assign unique -Wno-WIDTHEXPAND \
+		--top-module multiplier_tb -DMULT=$(MULT) -GA_W=$(A_W) -GB_W=$(B_W) -GLATENCY=$(LATENCY) \
+		--Mdir $(MULT_DIR) tests/multiplier_tb.sv $(MULT_SRC) > $(MULT_DIR)/build.log 2>&1 \
+		|| { cat $(MULT_DIR)/build.log; exit 1; }
+	$(MULT_DIR)/Vmultiplier_tb +verilator+rand+reset+2
 
 lint:
 	verilator --lint-only -Wall -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL --top-module correction_top ../rtl/*.sv

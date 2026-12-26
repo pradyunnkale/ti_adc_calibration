@@ -29,7 +29,8 @@ import faults
 SUITES = {m: (m, f"test_{m}") for m in
           ("gain_offset", "sample_buffer", "fir_differentiator", "timing_correction", "correction_top")}
 # WIDTHEXPAND only: the RTL relies on sign extension in shift-add terms (see the report).
-BASE_ARGS = ["-Wno-WIDTHEXPAND", "--x-initial", "unique", "--x-assign", "unique", "-O3"]
+# UNOPTFLAT: kogge_stone_adder keeps its prefix stages in one array; stage s + 1 reads only stage s, so there is no loop.
+BASE_ARGS = ["-Wno-WIDTHEXPAND", "-Wno-UNOPTFLAT", "--x-initial", "unique", "--x-assign", "unique", "-O3"]
 VARIANTS = {"plain": ["-CFLAGS", "-O2"], "coverage": ["-CFLAGS", "-O2", "--coverage"],
             "waves": ["-CFLAGS", "-O1", "--trace-structs"], "fault": ["-CFLAGS", "-O0"]}   # faults: compile time dominates
 
@@ -159,7 +160,7 @@ def one_fault(args):
     base = BUILD / "faults" / (f"{index:02d}_{fault[1]}" if index >= 0 else f"control{-index}")
     shutil.rmtree(base, ignore_errors=True)
     faults.apply(fault, RTL, base / "rtl")
-    suites = list(SUITES) if index < 0 else ([fault[2]] if fault[2] else []) + ["correction_top"]
+    suites = list(SUITES) if index < 0 else ([fault[2]] if fault[2] else []) + ([] if len(fault) > 4 else ["correction_top"])
     row = {"category": fault[0], "fault": fault[1], "control": index < 0}
     for n in suites:
         top, module = SUITES[n]

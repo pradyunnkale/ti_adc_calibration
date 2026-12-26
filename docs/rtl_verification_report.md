@@ -1,6 +1,6 @@
 # RTL verification report: TI-ADC correction datapath
 
-24 December 2026. cocotb 2.1.0, Verilator 5.054. How to run it: [verif/README.md](../verif/README.md).
+25 December 2026, for the pipelined datapath with `booth_multiplier`. cocotb 2.1.0, Verilator 5.054. How to run it: [verif/README.md](../verif/README.md).
 
 ## Result
 
@@ -9,10 +9,11 @@ compared sample.** Neither the RTL nor the model was changed.
 
 | Check | Result |
 |---|---|
-| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 299 of 299 tests pass |
+| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 305 of 305 tests pass |
+| `booth_multiplier` against `*`, exhaustive | All 16,777,216 input pairs match |
 | Functional coverage | 316 of 316 declared bins |
-| Structural coverage, `correction_top` | Lines 10/10, expressions 4/4, toggles 2782/2830 |
-| Fault injection | 26 of 26 faults detected; 2 of 2 controls clean |
+| Structural coverage, `correction_top` | Lines 19/19, branches 2/2, expressions 639/642, toggles 5338/5892 |
+| Fault injection | 35 of 35 faults detected; 2 of 2 controls clean |
 
 ## SFDR of the RTL output (12 bits)
 
@@ -29,15 +30,15 @@ input codes, so agreement confirms the implementation. It adds no evidence about
 - Inputs, including `skew_coeff`, come from registers on the same clock and change just after a rising edge.
 - Calibration is foreground. Coefficients change only after the last output of a burst has been taken, never during
   processing. Behaviour outside this rule is not tested. Background calibration would need it revisited, because
-  `skew_coeff` reaches `corrected_out` without a register.
+  the coefficients do not travel through the whole pipeline with their data.
 
 ## Findings
 
 1. **Each gap in `valid_in` costs two output words.** A burst of M words gives M - 2 outputs, because the first and last
    lack a neighbour. This is consistent behaviour, but a one-cycle gap is not free. The final word of a
    stream needs one more word behind it to come out.
-2. **Outputs are not registered.** Window register, FIR, skew multiplier and saturation form one path. This is not a
-   functional error, but it is likely the critical path in synthesis.
+2. **Outputs come from logic, not directly from a register.** The final rounding and saturation follow the last register, so
+   their delay adds to whatever reads `corrected_out`. This is not a functional error.
 3. **`fir_differentiator` relies on the input range.** Its accumulator can overflow if samples exceed about +-5241 codes. The
    datapath produces at most -4736 to 4727, so it cannot happen here. It matters only if the module is reused.
 4. **Lint:** `-Wall` reports WIDTHEXPAND on the three FIR shift-add lines, and unused low bits after rounding.
@@ -45,8 +46,18 @@ input codes, so agreement confirms the implementation. It adds no evidence about
 
 ## Latency
 
-An output word is valid just after the clock edge that captures the **next** word, which is the second rising
-edge counting the word's own. `valid_out` first rises on the third consecutive valid word. Reset is asynchronous.
+Each word leaves 8 rising edges after it is applied, counting the edge that captures it. One edge captures the word in the
+first pipeline register, and one is for the **next** word, which the FIR needs. The other six are pipeline registers.
+
+| Block | Registers |
+|---|---|
+| `gain_offset` | 2: inside the Dadda tree, product |
+| `sample_buffer` | 1, plus 1 to wait for the next word |
+| `fir_differentiator` | 1: slope and centre |
+| `timing_correction` | 3: inside the Dadda tree, product, result |
+
+Throughput is still one word per clock. `valid_out` stays aligned with the data through bursts, gaps and resets. Reset is
+asynchronous. The module benches apply a new vector every clock and require each result at exactly the delay above.
 
 ## Independence of the checks
 
@@ -68,10 +79,13 @@ edge counting the word's own. `valid_out` first rises on the third consecutive v
 | Truncation and ties rounded down, at all three rounding points | 6 | 6 |
 | Saturation | 2 | 2 |
 | Latency | 3 | 3 |
-| Gap and reset control | 2 | 2 |
+| Pipeline stages missing or misaligned | 5 | 5 |
+| Multiplier: Booth encoding, final adder | 3 | 3 |
+| Gap and reset control | 3 | 3 |
 
 Faults are applied to copies in `verif/build/`, and `rtl/` is hashed before and after. Each fault in a single module is
-caught by both that module's suite and `correction_top`. The controls are an unmodified copy and a copy with one extra output
+caught by both that module's suite and `correction_top`, with one exception: a synchronous reset in `sample_buffer` is invisible
+at the top, because `valid_out` has its own asynchronous reset. Only the module suite catches it. The controls are an unmodified copy and a copy with one extra output
 register, which passes once the bench is told about it. Full list:
 [fault_injection.csv](../results/rtl_verification/fault_injection.csv).
 
@@ -86,8 +100,10 @@ register, which passes once the bench is told about it. Full list:
 ## Limits
 
 - **Functional bins are self-chosen.** Full coverage means every listed case occurred and was checked. It is not a proof.
-- **48 toggle points are never hit** and cannot be: they are constant-zero bits (14 in `adc_aligned`, 9 in
-  `offset_aligned`, bit 0 of `term2`).
+- **554 toggle points and 3 expression points are never hit** in `correction_top` and cannot be. They are constant bits: unused
+  and fixed positions in the Booth and Dadda columns, and zeros in `adc_aligned`, `offset_aligned` and `term2`.
+- **One Verilator warning is waived in the bench:** UNOPTFLAT on `kogge_stone_adder`. Its prefix stages share one array, which looks
+  like a loop to Verilator, but each stage reads only the one before it.
 - **Two-state simulation.** Verilator has no X. Registers start with random values instead, seeded per run.
 - **RTL only.** No timing, gate-level, clock-domain or reset-recovery checks.
 - **Module inputs stay in the reachable range** for the FIR and timing blocks. `sample_buffer` is tested over all 14-bit codes.

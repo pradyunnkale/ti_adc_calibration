@@ -68,7 +68,7 @@ async def play(dut, ports, trace, expected):
 async def check(dut, ports, trace, engine="golden", expected=None):
     """Play a trace on a flushed datapath, require a perfect match, sample coverage."""
     idle = lambda n: Trace.constant_registers(np.zeros((n, 4)), valid=[False] * n)
-    trace = Trace.join([idle(1), trace, hold_registers(idle(2 + contract.EXTRA_PIPELINE), trace)])
+    trace = Trace.join([idle(1), trace, hold_registers(idle(2 + contract.PIPELINE), trace)])
     if expected is None:
         expected = predict(trace, engine)
     board = await play(dut, ports, trace, expected)

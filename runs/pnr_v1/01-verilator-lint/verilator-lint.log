@@ -1,0 +1,25 @@
+%Warning-UNUSEDSIGNAL: /home/prady/projects/ti-adc-calibration/rtl/fir_differentiator.sv:19:22: Bits of signal are not used: 'rounded'[6:0]
+                                                                                              : ... note: In instance 'correction_top.gen_lane[3].FIR'
+   19 |  logic signed [18:0] rounded;
+      |                      ^~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /home/prady/projects/ti-adc-calibration/rtl/gain_offset.sv:10:25: Bits of signal are not used: 'next_product'[23:22]
+                                                                                       : ... note: In instance 'correction_top.gen_lane[3].GO'
+   10 |     logic signed [23:0] next_product;
+      |                         ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/prady/projects/ti-adc-calibration/rtl/gain_offset.sv:19:25: Bits of signal are not used: 'rounded'[10:0]
+                                                                                       : ... note: In instance 'correction_top.gen_lane[3].GO'
+   19 |     logic signed [24:0] rounded;
+      |                         ^~~~~~~
+%Warning-UNUSEDSIGNAL: /home/prady/projects/ti-adc-calibration/rtl/timing_correction.sv:14:25: Bits of signal are not used: 'next_result'[12:0]
+                                                                                             : ... note: In instance 'correction_top.gen_lane[3].TC'
+   14 |     logic signed [26:0] next_result;
+      |                         ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/prady/projects/ti-adc-calibration/rtl/timing_correction.sv:16:25: Bits of signal are not used: 'biased'[0]
+                                                                                             : ... note: In instance 'correction_top.gen_lane[3].TC'
+   16 |     logic signed [13:0] biased;
+      |                         ^~~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 2.840 MB sources in 506 modules, into 2.661 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 1.142 s (elab=0.125, cvt=0.782, bld=0.000); cpu 0.805 s on 1 threads; allocated 46.312 MB

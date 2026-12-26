@@ -23,7 +23,7 @@ def predict(trace, engine="golden"):
             continue
         # registers are static until the last output of the run has been taken
         held = slice(a, b + contract.OUTPUT_DELAY - contract.LOOKAHEAD)
-        live = ~trace.reset[held]
+        live = ~np.logical_or.accumulate(trace.reset[held])          # a reset ends the processing
         regs = [getattr(trace, f)[a:b] for f in ("gain_delta", "offset", "skew")]
         if any((getattr(trace, f)[held][live] != r[0]).any() for f, r in zip(("gain_delta", "offset", "skew"), regs)):
             raise ValueError("illegal stimulus: registers changed while data was being processed")

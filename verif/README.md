@@ -19,10 +19,10 @@ Verilator 5.054, Python 3.14.
 |---|---|---|
 | `make gain_offset` (or `sample_buffer`, `fir_differentiator`, `timing_correction`, `correction_top`) | One suite | seconds |
 | `make quick` | All suites, 1 seed, 8 Monte Carlo ADCs, 10 tones | about 15 s with compilation |
-| `make full` | All suites, 8 seeds x 20000, 1000 ADCs, 49 tones | about 1 min |
+| `make full` | All suites, 8 seeds x 20000, 1000 ADCs, 49 tones | a few minutes |
 | `make sfdr` | Frequency sweep and Monte Carlo only | under 1 min |
 | `make coverage` | Functional and structural coverage | about 20 s |
-| `make faults` | Fault injection on copies of the RTL | about 1 min |
+| `make faults` | Fault injection on copies of the RTL | about 3 min |
 | `make waves TEST=correction_top CASE=directed_fir_impulse_response` | VCD for GTKWave or Surfer | seconds |
 | `make lint`, `make clean` | | |
 
@@ -44,6 +44,16 @@ seed with the same `LENGTH`, for example `make correction_top SEEDS=5 LENGTH=200
 | `tests/` | One test module per RTL module, plus `test_sfdr.py` |
 | `faults.py`, `run.py` | Fault list; build, parallel runs and reports |
 
+## Multiplier test
+
+`make multiplier` checks a signed multiplier against `*` for every input pair (`tests/multiplier_tb.sv`,
+plain SystemVerilog, no cocotb). The default is `booth_multiplier`; any module with ports `clk, a, b, product` works.
+
+    make multiplier                                # booth_multiplier, 12x12, one register
+    make multiplier MULT=my_module LATENCY=2       # another module
+
+`LATENCY` is the number of registers from input to output (0 to 8, default 1). A new pair goes in every clock.
+
 ## Stimulus rules
 
 - All `correction_top` inputs, including `skew_coeff`, change just after a rising clock edge, as if driven by flip-flops. Only
@@ -53,10 +63,8 @@ seed with the same `LENGTH`, for example `make correction_top SEEDS=5 LENGTH=200
 
 ## Extending it
 
-- **Pipeline stage after the window:** change the default of `EXTRA_PIPELINE` in `tb/contract.py`.
-  `make faults` proves the setting on a copy of the RTL with one extra output register.
-- **Pipeline stage before the window** (for example inside `gain_offset`): the same latency setting applies, but the
-  module bench needs a clock.
+- **Adding or removing a pipeline stage:** change that module's `*_DELAY` in `tb/contract.py`. The module bench and
+  `correction_top` both follow it. `make faults` proves this on a copy of the RTL with one extra output register.
 - **Calibration engine:** add its suite to `SUITES` in `run.py` and its bins to `DECLARED` in `tb/coverage.py`.
   `model/calibration.py` holds the reference estimators. At top level it would drive the registers that
   `Trace` drives now, so the predictor and scoreboard can stay.

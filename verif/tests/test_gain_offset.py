@@ -16,7 +16,8 @@ SUITE = "gain_offset"
 async def apply(dut, y, g, o, want):
     y, g, o, want = np.broadcast_arrays(*(np.asarray(v, dtype=np.int64) for v in (y, g, o, want)))
     pins = [dut.adc_in, dut.gain_delta, dut.offset_coeff]
-    await compare(dut, pins, [dut.corrected_out], [(v[:3], v[3:]) for v in tuples(y, g, o, want)])
+    await compare(dut, pins, [dut.corrected_out], [(v[:3], v[3:]) for v in tuples(y, g, o, want)],
+                  contract.GAIN_OFFSET_DELAY)
     sample_gain_offset(y, g, o)
 
 

@@ -133,7 +133,8 @@ def _stream_control(trace):
     for r in range(len(trace)):
         if trace.reset[r]:
             if r == 0 or not trace.reset[r - 1]:
-                hit("top.reset", ["while_idle", "while_filling", "while_filling", "while_output_valid"][min(fill, 3)])
+                hit("top.reset", "while_idle" if not fill else "while_filling" if fill <= contract.OUTPUT_DELAY
+                    else "while_output_valid")
             hit("top.reset", "with_valid_in_high", trace.valid[r])
             fill = 0
         else:
