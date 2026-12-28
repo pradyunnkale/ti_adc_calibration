@@ -8,17 +8,19 @@ time-interleaved ADC with foreground gain, offset and timing-skew calibration. T
 | Item | Result |
 |---|---|
 | SFDR, 1000 random ADCs (simulated) | Median 40.8 dBc before correction, 73.2 dBc after; worst after correction 63.9 dBc (target 60) |
-| RTL verification | Matches the bit-accurate model exactly; 305 of 305 tests pass, 35 of 35 injected faults detected |
+| RTL verification | Matches the bit-accurate model exactly; 317 of 317 tests pass, 35 of 35 injected faults detected |
+| Functional gate-level verification | 105 of 105 tests pass on the routed netlist using functional cell models (no gate delays) |
 | Multiplier | All 16,777,216 input pairs correct |
-| Setup timing at 100 MHz, **pre-layout** | Worst slack -18.54 ns in the first version, +0.79 ns now |
-| Cell area, **pre-layout** | 93,760 µm² in the first version, 83,898 µm² now (-10.5%) |
-| Setup timing at 100 MHz, **post-layout** | **Not met yet:** worst slack -1.96 ns; all three slow (`ss_100C_1v60`) corners fail, typical and fast corners pass |
-| Hold timing, **post-layout** | Met in all nine corners, worst slack +0.098 ns |
+| Setup timing at 100 MHz, **pre-layout synthesis sweep** | Worst slack -18.54 ns in the first version, +0.79 ns in the selected AREA 3 run |
+| Cell area, **pre-layout synthesis sweep** | 93,760 µm² in the first version, 83,898 µm² in the selected AREA 3 run (-10.5%) |
+| Setup timing at 100 MHz, **post-layout** | **Met in all nine analyzed corners:** worst slack +0.5257 ns (previously -1.96 ns) |
+| Hold timing, **post-layout** | Met in all nine analyzed corners, worst slack +0.0590 ns |
+| Electrical constraints, **post-layout** | No max-capacitance violations; max-slew violations remain (176 in the worst corner) |
 
-SFDR is for each ADC's worst of 16 tones up to 150 MHz, with 12-bit output. Timing and area use the SKY130 process.
+SFDR is for each ADC's worst of 16 tones up to 150 MHz, with 12-bit output. Timing and area use the SKY130 process. The routed correction datapath processes four samples per 100 MHz clock (400 MS/s equivalent throughput). These are simulation and static timing results, not silicon measurements.
 Sources: [verification report](docs/rtl_verification_report.md),
 [synthesis sweep summary](runs/synth_explore_v8/summary.rpt),
-[post-layout timing](runs/pnr_v1/56-openroad-stapostpnr/summary.rpt). The [project summary](docs/summary.md) has the details.
+[latest post-layout timing](runs/pnr_v3_cts180/23-openroad-stapostpnr/summary.rpt). The [project summary](docs/summary.md) describes the modelling work, earlier synthesis sweep and first place-and-route run.
 
 The results and the recommended RTL specification are in
 [docs/characterization_report.md](docs/characterization_report.md).
