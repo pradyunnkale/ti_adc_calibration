@@ -23,6 +23,7 @@ Verilator 5.054, Python 3.14.
 | `make sfdr` | Frequency sweep and Monte Carlo only | under 1 min |
 | `make coverage` | Functional and structural coverage | about 20 s |
 | `make faults` | Fault injection on copies of the RTL | about 3 min |
+| `make gates` | `correction_top` and SFDR on the newest `runs/*/final` netlist, plus a copy with one wrong gate that must fail. `NETLIST=path` picks another | about 3 min |
 | `make waves TEST=correction_top CASE=directed_fir_impulse_response` | VCD for GTKWave or Surfer | seconds |
 | `make lint`, `make clean` | | |
 
@@ -43,6 +44,7 @@ seed with the same `LENGTH`, for example `make correction_top SEEDS=5 LENGTH=200
 | `tb/coverage.py` | Declared bins, sampled only after a check has passed |
 | `tests/` | One test module per RTL module, plus `test_sfdr.py` |
 | `faults.py`, `run.py` | Fault list; build, parallel runs and reports |
+| `gates.py` | Gate-level runs: port wrapper, SKY130 cell models, broken-gate control |
 
 ## Multiplier test
 

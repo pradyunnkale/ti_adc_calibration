@@ -38,7 +38,7 @@ FAULTS = [
     ("saturation", "negative_limit_off_by_one", "timing_correction", [(TC, "12'sh800", "12'sh801")]),
     ("latency", "valid_one_cycle_early", "sample_buffer", [(BUF, "filled[2]", "filled[1]")]),
     ("latency", "data_and_valid_one_cycle_late", None,
-     [(TOP, "valid_out     <= 1'b0", "valid_pre <= 1'b0"), (TOP, "valid_out     <= product_valid", "valid_pre <= product_valid"),
+     [(TOP, "valid_out <= 1'b0", "valid_pre <= 1'b0"), (TOP, "valid_out <= product_valid", "valid_pre <= product_valid"),
       (TOP, "logic signed [13:0] yc[4];", "logic signed [13:0] yc[4];\n" + LATE_DATA +
        "logic valid_pre;\nalways_ff @(posedge clk or negedge n_rst)\n"
        "  if (!n_rst) valid_out <= 1'b0; else valid_out <= valid_pre;\n"),
@@ -53,8 +53,8 @@ FAULTS = [
     ("pipeline", "gain_uses_next_adc_word", "gain_offset", [(GO, "25'(adc_d2)", "25'(adc_d1)")]),
     ("pipeline", "centre_one_stage_short_in_timing", "timing_correction", [(TC, "27'(center_d2)", "27'(center_d1)")]),
     ("pipeline", "centre_not_registered_in_fir", "fir_differentiator",
-     [(FIR, "center <= next_center;", ""), (FIR, "next_center = samples[4];", "next_center = samples[4]; center = next_center;")]),
-    ("pipeline", "go_valid_one_stage_short", None, [(TOP, "go_valid      <= go_valid_d1", "go_valid      <= valid_in")]),
+     [(FIR, "center <= center_pipe;", ""), (FIR, "next_center = samples[4];", "next_center = samples[4]; center = center_pipe;")]),
+    ("pipeline", "go_valid_one_stage_short", None, [(TOP, "go_valid <= go_valid_d1", "go_valid <= valid_in")]),
     ("pipeline", "tc_valid_one_stage_short", None, [(TOP, "product_valid <= tc_valid_d1", "product_valid <= fir_valid")]),
     ("multiplier", "booth_negate_without_plus_one", "timing_correction", [(ENC, "correction_bit = negate", "correction_bit = 1'b0")]),
     ("multiplier", "booth_double_ignored", "gain_offset", [(ENC, "(a_extended << 1)", "a_extended")]),

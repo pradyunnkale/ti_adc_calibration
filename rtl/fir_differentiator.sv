@@ -6,21 +6,26 @@ module fir_differentiator (
 );
 
 	logic signed [11:0] next_derivative;
-	logic signed [13:0] next_center;
+	logic signed [13:0] next_center, center_pipe;
 
 	logic signed [14:0] d1, d2, d3, d4;
 
-	logic signed [18:0] term1;
-	logic signed [17:0] term2;
-	logic signed [16:0] term3;
-	logic signed [14:0] term4;
+	logic signed [18:0] term1, next_term1;
+	logic signed [17:0] term2, next_term2;
+	logic signed [16:0] term3, next_term3;
+	logic signed [14:0] term4, next_term4;
 
 	logic signed [18:0] accumulator;
 	logic signed [18:0] rounded;
 
 	always_ff @(posedge clk) begin
 		derivative <= next_derivative;
-		center <= next_center;
+		center_pipe <= next_center;
+		center <= center_pipe;
+		term1 <= next_term1;
+		term2 <= next_term2;
+		term3 <= next_term3;
+		term4 <= next_term4;
 	end
 
 	always_comb begin
@@ -29,10 +34,10 @@ module fir_differentiator (
 		d3 = samples[7] - samples[1];
 		d4 = samples[8] - samples[0];
 
-		term1 = (19'(d1) << 4) - 19'(d1);
-		term2 = (18'(d2) << 3) - (18'(d2) << 1);
-		term3 = (17'(d3) << 2) - 17'(d3);
-		term4 = d4;
+		next_term1 = (19'(d1) << 4) - 19'(d1);
+		next_term2 = (18'(d2) << 3) - (18'(d2) << 1);
+		next_term3 = (17'(d3) << 2) - 17'(d3);
+		next_term4 = d4;
 
 		accumulator = (term1 - 19'(term2)) + (19'(term3) - 19'(term4));
 

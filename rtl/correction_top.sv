@@ -15,26 +15,26 @@ module correction_top (
     logic signed [13:0] window[12];
 
     logic go_valid_d1, go_valid;
-    logic window_valid, fir_valid;
+    logic window_valid, fir_valid_d1, fir_valid;
     logic tc_valid_d1, product_valid;
 
     always_ff @(posedge clk or negedge n_rst) begin
         if (!n_rst) begin
-            go_valid_d1   <= 1'b0;
-            go_valid      <= 1'b0;
-            fir_valid     <= 1'b0;
-            tc_valid_d1   <= 1'b0;
+            go_valid_d1 <= 1'b0;
+            go_valid <= 1'b0;
+            fir_valid_d1 <= 1'b0;
+            fir_valid <= 1'b0;
+            tc_valid_d1 <= 1'b0;
             product_valid <= 1'b0;
-            valid_out     <= 1'b0;
+            valid_out <= 1'b0;
         end else begin
-            go_valid_d1   <= valid_in;
-            go_valid      <= go_valid_d1;
-
-            fir_valid     <= window_valid;
-
-            tc_valid_d1   <= fir_valid;
+            go_valid_d1 <= valid_in;
+            go_valid <= go_valid_d1;
+            fir_valid_d1 <= window_valid;
+            fir_valid <= fir_valid_d1;
+            tc_valid_d1 <= fir_valid;
             product_valid <= tc_valid_d1;
-            valid_out     <= product_valid;
+            valid_out <= product_valid;
         end
     end
 

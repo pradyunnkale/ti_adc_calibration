@@ -18,7 +18,7 @@ LATENCY ?= 1
 MULT_SRC ?= $(wildcard ../rtl/*.sv)
 MULT_DIR := build/multiplier/$(MULT)-$(A_W)x$(B_W)-$(LATENCY)
 
-.PHONY: help lint $(MODULES) modules quick full sfdr faults coverage waves clean multiplier
+.PHONY: help lint $(MODULES) modules quick full sfdr faults coverage gates waves clean multiplier
 help:
 	@echo "make <module>    one of: $(MODULES)"
 	@echo "make quick       all suites, 1 seed, 8 Monte Carlo ADCs, 10 tones"
@@ -26,6 +26,7 @@ help:
 	@echo "make sfdr        frequency sweep and Monte Carlo only"
 	@echo "make coverage    functional and structural coverage report"
 	@echo "make faults      fault injection on copies of the RTL"
+	@echo "make gates       correction_top and SFDR on the newest routed netlist; NETLIST=path for another"
 	@echo "make waves       VCD of TEST=$(TEST) (optional CASE=<test name>)"
 	@echo "make multiplier  every input pair against *; MULT=module A_W=12 B_W=12 LATENCY=1"
 	@echo "make lint | clean"
@@ -33,6 +34,9 @@ help:
 
 $(MODULES) quick full sfdr faults coverage:
 	$(PYTHON) run.py $@ $(OPTIONS)
+
+gates:
+	$(PYTHON) gates.py $(if $(NETLIST),--netlist $(abspath $(NETLIST))) $(OPTIONS)
 
 modules: $(MODULES)
 

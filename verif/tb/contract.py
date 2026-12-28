@@ -29,7 +29,7 @@ WINDOW_WORDS = 3               # previous, current and next word
 LOOKAHEAD = 1                  # word w needs word w + 1 to be captured
 # Registers from input to output of each module. Update these when a stage is added or removed.
 GAIN_OFFSET_DELAY = 2          # Dadda tree, product
-FIR_DELAY = 1                  # slope and centre
+FIR_DELAY = 2                  # terms, slope and centre
 TIMING_DELAY = 3               # Dadda tree, product, result
 EXTRA_PIPELINE = int(os.environ.get("TB_EXTRA_PIPELINE", "0"))     # fault-injection control only
 PIPELINE = GAIN_OFFSET_DELAY + FIR_DELAY + TIMING_DELAY + EXTRA_PIPELINE

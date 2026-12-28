@@ -1,6 +1,6 @@
 # RTL verification report: TI-ADC correction datapath
 
-25 December 2026, for the pipelined datapath with `booth_multiplier`. cocotb 2.1.0, Verilator 5.054. How to run it: [verif/README.md](../verif/README.md).
+27 December 2026, for the pipelined datapath with `booth_multiplier` and the two-stage FIR. cocotb 2.1.0, Verilator 5.054. How to run it: [verif/README.md](../verif/README.md).
 
 ## Result
 
@@ -9,11 +9,12 @@ compared sample.** Neither the RTL nor the model was changed.
 
 | Check | Result |
 |---|---|
-| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 305 of 305 tests pass |
+| Full regression: 5 suites x 8 seeds, 1000 ADCs, 49 tones | 317 of 317 tests pass (12 jobs; the count depends on how the Monte Carlo is split) |
 | `booth_multiplier` against `*`, exhaustive | All 16,777,216 input pairs match |
 | Functional coverage | 316 of 316 declared bins |
-| Structural coverage, `correction_top` | Lines 19/19, branches 2/2, expressions 639/642, toggles 5338/5892 |
+| Structural coverage, `correction_top` | Lines 19/19, branches 2/2, expressions 639/642, toggles 5506/6060 |
 | Fault injection | 35 of 35 faults detected; 2 of 2 controls clean |
+| Gate level, routed netlist: 8 seeds, 100 ADCs, 49 tones | 105 of 105 tests pass (8 jobs); a copy with one wrong gate fails |
 
 ## SFDR of the RTL output (12 bits)
 
@@ -46,18 +47,26 @@ input codes, so agreement confirms the implementation. It adds no evidence about
 
 ## Latency
 
-Each word leaves 8 rising edges after it is applied, counting the edge that captures it. One edge captures the word in the
-first pipeline register, and one is for the **next** word, which the FIR needs. The other six are pipeline registers.
+Each word leaves 9 rising edges after it is applied, counting the edge that captures it. One edge captures the word in the
+first pipeline register, and one is for the **next** word, which the FIR needs. The other seven are pipeline registers.
 
 | Block | Registers |
 |---|---|
 | `gain_offset` | 2: inside the Dadda tree, product |
 | `sample_buffer` | 1, plus 1 to wait for the next word |
-| `fir_differentiator` | 1: slope and centre |
+| `fir_differentiator` | 2: weighted differences, slope; the centre sample is delayed to match |
 | `timing_correction` | 3: inside the Dadda tree, product, result |
 
 Throughput is still one word per clock. `valid_out` stays aligned with the data through bursts, gaps and resets. Reset is
 asynchronous. The module benches apply a new vector every clock and require each result at exactly the delay above.
+
+## Gate-level simulation
+
+`make gates` runs the `correction_top` and SFDR suites on a flat netlist, using the SKY130 functional cell models. The
+synthesized netlist, `pnr_v2` and `pnr_v3_cts180` (including clock tree and hold buffers) all pass. On all three, the SFDR results
+equal the saved model results. Replacing one XOR with an OR makes the suite fail, so it can see a single wrong gate.
+
+There are no gate delays, so this checks logic, not timing. Setup and hold come from static timing analysis.
 
 ## Independence of the checks
 
@@ -105,7 +114,7 @@ register, which passes once the bench is told about it. Full list:
 - **One Verilator warning is waived in the bench:** UNOPTFLAT on `kogge_stone_adder`. Its prefix stages share one array, which looks
   like a loop to Verilator, but each stage reads only the one before it.
 - **Two-state simulation.** Verilator has no X. Registers start with random values instead, seeded per run.
-- **RTL only.** No timing, gate-level, clock-domain or reset-recovery checks.
+- **No timing in simulation.** Gate-level runs have no delays, and there are no clock-domain or reset-recovery checks.
 - **Module inputs stay in the reachable range** for the FIR and timing blocks. `sample_buffer` is tested over all 14-bit codes.
 - **SFDR uses single tones** at the levels and frequencies of the existing characterization.
 
